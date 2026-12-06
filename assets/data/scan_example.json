@@ -1,0 +1,1044 @@
+{
+ "format": "riscope-scan",
+ "version": 2,
+ "scannedAt": "2026-12-06T05:00:00.000Z",
+ "startedAt": "2026-12-06T05:00:00.000Z",
+ "runs": 1,
+ "scanner": {
+  "email": "director@saebom.example",
+  "name": "새봄수학 원장",
+  "domain": "saebom.example"
+ },
+ "complete": true,
+ "notes": [],
+ "files": [
+  {
+   "id": "fo1",
+   "name": "원생 관리",
+   "kind": "folder",
+   "mimeType": "application/vnd.google-apps.folder",
+   "link": "https://drive.google.com/open?id=fo1",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-30T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "d:saebom.example",
+     "type": "domain",
+     "role": "reader",
+     "domain": "saebom.example",
+     "discoverable": false
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "fo2",
+   "name": "강사 자료",
+   "kind": "folder",
+   "mimeType": "application/vnd.google-apps.folder",
+   "link": "https://drive.google.com/open?id=fo2",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2025-03-02T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:jiwoo.park1990@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "jiwoo.park1990@gmail.com",
+     "name": "박지우"
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "fo3",
+   "name": "수업 자료",
+   "kind": "folder",
+   "mimeType": "application/vnd.google-apps.folder",
+   "link": "https://drive.google.com/open?id=fo3",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-30T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "writer",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체"
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "fo4",
+   "name": "원생 사진",
+   "kind": "folder",
+   "mimeType": "application/vnd.google-apps.folder",
+   "link": "https://drive.google.com/open?id=fo4",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-06-15T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:studio.hana@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "studio.hana@gmail.com",
+     "name": "스튜디오 하나"
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "f01",
+   "name": "2026 원생 명단",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f01",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-28T09:00:00Z",
+   "parent": "fo1",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "d:saebom.example",
+     "type": "domain",
+     "role": "reader",
+     "domain": "saebom.example",
+     "discoverable": false,
+     "from": {
+      "id": "fo1",
+      "name": "원생 관리"
+     }
+    },
+    {
+     "id": "anyoneWithLink",
+     "type": "anyone",
+     "role": "reader",
+     "discoverable": false
+    },
+    {
+     "id": "u:studio.hana@gmail.com",
+     "type": "user",
+     "role": "reader",
+     "email": "studio.hana@gmail.com",
+     "name": "스튜디오 하나"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "이름",
+      "학년",
+      "학교",
+      "학부모 연락처",
+      "주소"
+     ],
+     "records": 186,
+     "patterns": [
+      {
+       "column": "학부모 연락처",
+       "type": "phone",
+       "hits": 20,
+       "of": 20
+      }
+     ],
+     "title": "재원생"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f02",
+   "name": "상담 기록",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f02",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-30T09:00:00Z",
+   "parent": "fo1",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "d:saebom.example",
+     "type": "domain",
+     "role": "reader",
+     "domain": "saebom.example",
+     "discoverable": false,
+     "from": {
+      "id": "fo1",
+      "name": "원생 관리"
+     }
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "writer",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "상담일",
+      "이름",
+      "보호자명",
+      "상담 내용",
+      "건강 특이사항(알레르기 등)"
+     ],
+     "records": 94,
+     "title": "상담"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f03",
+   "name": "수강료 납부 내역",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f03",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-25T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:kim@taxoffice.example.com",
+     "type": "user",
+     "role": "writer",
+     "email": "kim@taxoffice.example.com",
+     "name": "김 세무사"
+    },
+    {
+     "id": "u:teacher1@saebom.example",
+     "type": "user",
+     "role": "reader",
+     "email": "teacher1@saebom.example",
+     "name": "박서연"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "이름",
+      "학부모 연락처",
+      "입금 계좌",
+      "금액",
+      "납부일"
+     ],
+     "records": 171,
+     "patterns": [
+      {
+       "column": "학부모 연락처",
+       "type": "phone",
+       "hits": 20,
+       "of": 20
+      },
+      {
+       "column": "입금 계좌",
+       "type": "account",
+       "hits": 20,
+       "of": 20
+      }
+     ],
+     "title": "11월"
+    },
+    {
+     "columns": [
+      "이름",
+      "입금 계좌",
+      "금액"
+     ],
+     "records": 168,
+     "patterns": [
+      {
+       "column": "입금 계좌",
+       "type": "account",
+       "hits": 20,
+       "of": 20
+      }
+     ],
+     "title": "10월"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f04",
+   "name": "겨울방학 특강 신청 (응답)",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f04",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-12-02T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "anyoneWithLink",
+     "type": "anyone",
+     "role": "reader",
+     "discoverable": false
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "reader",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "타임스탬프",
+      "학생 이름",
+      "학년",
+      "학부모 휴대폰",
+      "희망 반"
+     ],
+     "records": 63,
+     "patterns": [
+      {
+       "column": "학부모 휴대폰",
+       "type": "phone",
+       "hits": 20,
+       "of": 20
+      }
+     ],
+     "title": "설문지 응답 시트1"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f05",
+   "name": "강사 인사 기록",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f05",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2025-02-10T09:00:00Z",
+   "parent": "fo2",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:jiwoo.park1990@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "jiwoo.park1990@gmail.com",
+     "name": "박지우",
+     "from": {
+      "id": "fo2",
+      "name": "강사 자료"
+     }
+    },
+    {
+     "id": "u:kim@taxoffice.example.com",
+     "type": "user",
+     "role": "reader",
+     "email": "kim@taxoffice.example.com",
+     "name": "김 세무사"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "성명",
+      "주민등록번호",
+      "주소",
+      "급여 계좌",
+      "입사일"
+     ],
+     "records": 9,
+     "patterns": [
+      {
+       "column": "주민등록번호",
+       "type": "rrn",
+       "hits": 9,
+       "of": 9
+      },
+      {
+       "column": "급여 계좌",
+       "type": "account",
+       "hits": 9,
+       "of": 9
+      }
+     ],
+     "title": "강사"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f06",
+   "name": "차량 운행 명단",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f06",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-20T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "reader",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체"
+    },
+    {
+     "id": "u:driver.lee@gmail.com",
+     "type": "user",
+     "role": "reader",
+     "email": "driver.lee@gmail.com",
+     "name": "이 기사",
+     "expires": "2026-12-31T15:00:00Z"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "학생 이름",
+      "탑승 위치",
+      "학부모 연락처"
+     ],
+     "records": 48,
+     "patterns": [
+      {
+       "column": "학부모 연락처",
+       "type": "phone",
+       "hits": 20,
+       "of": 20
+      }
+     ],
+     "title": "노선"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f07",
+   "name": "2024 여름 캠프 참가자",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f07",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2024-08-30T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "anyoneWithLink",
+     "type": "anyone",
+     "role": "reader",
+     "discoverable": false
+    },
+    {
+     "id": "u:studio.hana@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "studio.hana@gmail.com",
+     "name": "스튜디오 하나"
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "이름",
+      "생년월일",
+      "보호자 연락처",
+      "복용 중인 약"
+     ],
+     "records": 41,
+     "patterns": [
+      {
+       "column": "보호자 연락처",
+       "type": "phone",
+       "hits": 20,
+       "of": 20
+      }
+     ],
+     "title": "참가자"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f08",
+   "name": "모의고사 성적",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f08",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-18T09:00:00Z",
+   "parent": "fo3",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "writer",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체",
+     "from": {
+      "id": "fo3",
+      "name": "수업 자료"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "이름",
+      "학년",
+      "수학",
+      "석차"
+     ],
+     "records": 152,
+     "title": "11월"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f09",
+   "name": "시간표",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f09",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-29T09:00:00Z",
+   "parent": "fo1",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "d:saebom.example",
+     "type": "domain",
+     "role": "reader",
+     "domain": "saebom.example",
+     "discoverable": false,
+     "from": {
+      "id": "fo1",
+      "name": "원생 관리"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "요일",
+      "교시",
+      "반",
+      "강사"
+     ],
+     "records": 40,
+     "title": "겨울"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f10",
+   "name": "교재 재고",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f10",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-10-02T09:00:00Z",
+   "parent": "fo3",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "writer",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체",
+     "from": {
+      "id": "fo3",
+      "name": "수업 자료"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "교재명",
+      "수량",
+      "단가"
+     ],
+     "records": 35,
+     "title": "재고"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f19",
+   "name": "강사 계약 메모",
+   "kind": "sheet",
+   "mimeType": "application/vnd.google-apps.spreadsheet",
+   "link": "https://drive.google.com/open?id=f19",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2025-03-05T09:00:00Z",
+   "parent": "fo2",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:jiwoo.park1990@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "jiwoo.park1990@gmail.com",
+     "name": "박지우",
+     "from": {
+      "id": "fo2",
+      "name": "강사 자료"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "성명",
+      "계약 기간",
+      "메모"
+     ],
+     "records": 9,
+     "patterns": [
+      {
+       "column": "메모",
+       "type": "rrn",
+       "hits": 6,
+       "of": 6
+      }
+     ],
+     "title": "계약"
+    }
+   ],
+   "tablesNote": null
+  },
+  {
+   "id": "f11",
+   "name": "학부모 단톡방 안내문",
+   "kind": "doc",
+   "mimeType": "application/vnd.google-apps.document",
+   "link": "https://drive.google.com/open?id=f11",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-09-01T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "anyoneWithLink",
+     "type": "anyone",
+     "role": "reader",
+     "discoverable": false
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "f12",
+   "name": "강사 신분증 사본",
+   "kind": "pdf",
+   "mimeType": "application/pdf",
+   "link": "https://drive.google.com/open?id=f12",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2025-03-02T09:00:00Z",
+   "parent": "fo2",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:jiwoo.park1990@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "jiwoo.park1990@gmail.com",
+     "name": "박지우",
+     "from": {
+      "id": "fo2",
+      "name": "강사 자료"
+     }
+    },
+    {
+     "id": "u:kim@taxoffice.example.com",
+     "type": "user",
+     "role": "reader",
+     "email": "kim@taxoffice.example.com",
+     "name": "김 세무사"
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "f13",
+   "name": "설명회 포스터",
+   "kind": "media",
+   "mimeType": "image/png",
+   "link": "https://drive.google.com/open?id=f13",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-01T09:00:00Z",
+   "parent": "fo4",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "anyoneWithLink",
+     "type": "anyone",
+     "role": "reader",
+     "discoverable": false
+    },
+    {
+     "id": "u:studio.hana@gmail.com",
+     "type": "user",
+     "role": "writer",
+     "email": "studio.hana@gmail.com",
+     "name": "스튜디오 하나",
+     "from": {
+      "id": "fo4",
+      "name": "원생 사진"
+     }
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "f16",
+   "name": "학원 운영 매뉴얼",
+   "kind": "doc",
+   "mimeType": "application/vnd.google-apps.document",
+   "link": "https://drive.google.com/open?id=f16",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-03-10T09:00:00Z",
+   "parent": "fo1",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "d:saebom.example",
+     "type": "domain",
+     "role": "reader",
+     "domain": "saebom.example",
+     "discoverable": false,
+     "from": {
+      "id": "fo1",
+      "name": "원생 관리"
+     }
+    }
+   ],
+   "tables": null,
+   "tablesNote": null
+  },
+  {
+   "id": "f17",
+   "name": "퇴원생 명단.xlsx",
+   "kind": "excel",
+   "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "link": "https://drive.google.com/open?id=f17",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2025-12-30T09:00:00Z",
+   "parent": null,
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "u:jiwoo.park1990@gmail.com",
+     "type": "user",
+     "role": "reader",
+     "email": "jiwoo.park1990@gmail.com",
+     "name": "박지우"
+    }
+   ],
+   "tables": null,
+   "tablesNote": "unsupported"
+  },
+  {
+   "id": "f18",
+   "name": "보충수업 출석.csv",
+   "kind": "csv",
+   "mimeType": "text/csv",
+   "link": "https://drive.google.com/open?id=f18",
+   "owner": "director@saebom.example",
+   "created": "2024-03-01T09:00:00Z",
+   "modified": "2026-11-27T09:00:00Z",
+   "parent": "fo3",
+   "sharedDrive": false,
+   "sharingVisible": true,
+   "permissions": [
+    {
+     "id": "u:director@saebom.example",
+     "type": "user",
+     "role": "owner",
+     "email": "director@saebom.example",
+     "name": "새봄수학 원장"
+    },
+    {
+     "id": "g:teachers@saebom.example",
+     "type": "group",
+     "role": "writer",
+     "email": "teachers@saebom.example",
+     "name": "강사 전체",
+     "from": {
+      "id": "fo3",
+      "name": "수업 자료"
+     }
+    }
+   ],
+   "tables": [
+    {
+     "columns": [
+      "날짜",
+      "학생 이름",
+      "출석"
+     ],
+     "records": 220,
+     "title": "보충수업 출석.csv"
+    }
+   ],
+   "tablesNote": null
+  }
+ ],
+ "since": {
+  "scannedAt": "2026-11-29T05:00:00.000Z",
+  "opened": [
+   {
+    "id": "f03",
+    "name": "수강료 납부 내역",
+    "type": "user",
+    "who": "kim@taxoffice.example.com",
+    "role": "writer",
+    "was": "reader"
+   },
+   {
+    "id": "f04",
+    "name": "겨울방학 특강 신청 (응답)",
+    "type": "anyone",
+    "who": null,
+    "role": "reader",
+    "newFile": true
+   },
+   {
+    "id": "f04",
+    "name": "겨울방학 특강 신청 (응답)",
+    "type": "group",
+    "who": "teachers@saebom.example",
+    "role": "reader",
+    "newFile": true
+   },
+   {
+    "id": "f07",
+    "name": "2024 여름 캠프 참가자",
+    "type": "user",
+    "who": "studio.hana@gmail.com",
+    "role": "writer"
+   }
+  ],
+  "openedTotal": 4,
+  "closed": [
+   {
+    "id": "f06",
+    "name": "차량 운행 명단",
+    "type": "user",
+    "who": "kim@taxoffice.example.com",
+    "role": "reader"
+   }
+  ],
+  "closedTotal": 1,
+  "newFiles": 1,
+  "goneFiles": 0
+ }
+}
