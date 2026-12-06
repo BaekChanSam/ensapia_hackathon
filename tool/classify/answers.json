@@ -1,0 +1,276 @@
+{
+ "about": "열 이름 분류 정답셋. 정답은 파일 이름과 열 이름만 보고 사람이 판단할 수 있는 것으로 붙였습니다. 종류 이름은 lib/llm_columns.dart 의 llmKinds 를 따릅니다.",
+ "reviewed": false,
+ "files": [
+  {
+   "file": "2026 이용 아동 명단",
+   "columns": [
+    {
+     "name": "아동명",
+     "kinds": [
+      "name"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "생년월일",
+     "kinds": [
+      "birth"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "주소",
+     "kinds": [
+      "address"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "보호자 HP",
+     "kinds": [
+      "phone"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "수급 여부",
+     "kinds": [
+      "family"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "반 이름",
+     "kinds": [],
+     "group": "낱말만 겹치는 이름"
+    }
+   ]
+  },
+  {
+   "file": "건강·알레르기 조사",
+   "columns": [
+    {
+     "name": "이름",
+     "kinds": [
+      "name"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "알레르기",
+     "kinds": [
+      "health"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "복용 약",
+     "kinds": [
+      "health"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "특이사항",
+     "kinds": [
+      "health"
+     ],
+     "group": "이름만으로 모호한 열"
+    },
+    {
+     "name": "비상 연락 번호",
+     "kinds": [
+      "phone"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    }
+   ]
+  },
+  {
+   "file": "상담 기록",
+   "columns": [
+    {
+     "name": "날짜",
+     "kinds": [],
+     "group": "개인정보가 아닌 열"
+    },
+    {
+     "name": "상담 내용",
+     "kinds": [
+      "counsel"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "가정 형편",
+     "kinds": [
+      "family"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "담당 교사",
+     "kinds": [
+      "name"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    }
+   ]
+  },
+  {
+   "file": "후원금 입금 내역",
+   "columns": [
+    {
+     "name": "후원자 성함",
+     "kinds": [
+      "name"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "입금 통장",
+     "kinds": [
+      "account"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "금액",
+     "kinds": [],
+     "group": "개인정보가 아닌 열"
+    },
+    {
+     "name": "주민No",
+     "kinds": [
+      "rrn"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "비고",
+     "kinds": [],
+     "group": "이름만으로 모호한 열"
+    }
+   ]
+  },
+  {
+   "file": "강사 계약·계정 정리",
+   "columns": [
+    {
+     "name": "이메일 주소",
+     "kinds": [
+      "email"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "주민등록번호",
+     "kinds": [
+      "rrn"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "계좌번호",
+     "kinds": [
+      "account"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    },
+    {
+     "name": "ID/PW",
+     "kinds": [
+      "credential"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "연락처",
+     "kinds": [
+      "phone"
+     ],
+     "group": "규칙이 쉽게 읽는 열"
+    }
+   ]
+  },
+  {
+   "file": "프로그램 운영표",
+   "columns": [
+    {
+     "name": "프로그램 이름",
+     "kinds": [],
+     "group": "낱말만 겹치는 이름"
+    },
+    {
+     "name": "홈페이지 주소",
+     "kinds": [],
+     "group": "낱말만 겹치는 이름"
+    },
+    {
+     "name": "은행나무반 인원",
+     "kinds": [],
+     "group": "낱말만 겹치는 이름"
+    },
+    {
+     "name": "장애물 달리기 기록",
+     "kinds": [],
+     "group": "낱말만 겹치는 이름"
+    },
+    {
+     "name": "사진 촬영 동의",
+     "kinds": [],
+     "group": "낱말만 겹치는 이름"
+    },
+    {
+     "name": "수량",
+     "kinds": [],
+     "group": "개인정보가 아닌 열"
+    },
+    {
+     "name": "요일",
+     "kinds": [],
+     "group": "개인정보가 아닌 열"
+    }
+   ]
+  },
+  {
+   "file": "겨울방학 봉사자 신청 (응답)",
+   "columns": [
+    {
+     "name": "종교",
+     "kinds": [
+      "belief"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "거주지",
+     "kinds": [
+      "address"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "카톡 아이디",
+     "kinds": [
+      "snsId"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "DOB",
+     "kinds": [
+      "birth"
+     ],
+     "group": "규칙 낱말에 없는 이름"
+    },
+    {
+     "name": "참석 여부",
+     "kinds": [],
+     "group": "개인정보가 아닌 열"
+    }
+   ]
+  }
+ ]
+}
