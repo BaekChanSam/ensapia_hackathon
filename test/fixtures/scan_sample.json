@@ -1,0 +1,270 @@
+{
+  "format": "riscope-scan",
+  "version": 2,
+  "scannedAt": "2026-12-06T06:00:00.000Z",
+  "startedAt": "2026-12-06T06:00:00.000Z",
+  "runs": 1,
+  "scanner": {
+    "email": "lead@festa.example.org",
+    "name": "김하늘",
+    "domain": "festa.example.org"
+  },
+  "complete": true,
+  "notes": [],
+  "files": [
+    {
+      "id": "folder1",
+      "name": "2026 봄축제",
+      "kind": "folder",
+      "mimeType": "application/vnd.google-apps.folder",
+      "link": "https://drive.google.com/open?id=folder1",
+      "owner": "lead@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": "2026-05-01T00:00:00Z",
+      "parent": null,
+      "sharedDrive": false,
+      "sharingVisible": true,
+      "permissions": [
+        {
+          "id": "u-lead",
+          "type": "user",
+          "role": "owner",
+          "email": "lead@festa.example.org",
+          "name": "김하늘"
+        },
+        {
+          "id": "u-vendor",
+          "type": "user",
+          "role": "writer",
+          "email": "editor@vendor.example.com",
+          "name": "스튜디오 온"
+        }
+      ],
+      "tables": null,
+      "tablesNote": null
+    },
+    {
+      "id": "s1",
+      "name": "참가 신청 응답",
+      "kind": "sheet",
+      "mimeType": "application/vnd.google-apps.spreadsheet",
+      "link": "https://drive.google.com/open?id=s1",
+      "owner": "lead@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": "2026-05-20T00:00:00Z",
+      "parent": "folder1",
+      "sharedDrive": false,
+      "sharingVisible": true,
+      "permissions": [
+        {
+          "id": "u-lead",
+          "type": "user",
+          "role": "owner",
+          "email": "lead@festa.example.org",
+          "name": "김하늘"
+        },
+        {
+          "id": "anyoneWithLink",
+          "type": "anyone",
+          "role": "reader",
+          "discoverable": false
+        },
+        {
+          "id": "u-vendor",
+          "type": "user",
+          "role": "writer",
+          "email": "editor@vendor.example.com",
+          "name": "스튜디오 온",
+          "from": {
+            "id": "folder1",
+            "name": "2026 봄축제"
+          }
+        },
+        {
+          "id": "u-temp",
+          "type": "user",
+          "role": "reader",
+          "email": "temp@festa.example.org",
+          "expires": "2026-12-31T00:00:00Z"
+        }
+      ],
+      "tables": [
+        {
+          "columns": [
+            "타임스탬프",
+            "이름",
+            "연락처",
+            "보호자 메일",
+            "비고"
+          ],
+          "records": 41,
+          "patterns": [
+            {
+              "column": "연락처",
+              "type": "phone",
+              "hits": 20,
+              "of": 20
+            },
+            {
+              "column": "보호자 메일",
+              "type": "email",
+              "hits": 20,
+              "of": 20
+            },
+            {
+              "column": "비고",
+              "type": "rrn",
+              "hits": 10,
+              "of": 10
+            }
+          ],
+          "title": "응답"
+        },
+        {
+          "columns": [
+            "항목",
+            "금액",
+            "열 D"
+          ],
+          "records": 1,
+          "title": "정산'메모",
+          "hidden": true
+        }
+      ],
+      "tablesNote": null
+    },
+    {
+      "id": "sd1",
+      "name": "공유 드라이브 문서",
+      "kind": "doc",
+      "mimeType": "application/vnd.google-apps.document",
+      "link": "https://drive.google.com/open?id=sd1",
+      "owner": "lead@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": null,
+      "parent": null,
+      "sharedDrive": true,
+      "sharingVisible": true,
+      "permissions": [
+        {
+          "id": "g-staff",
+          "type": "group",
+          "role": "writer",
+          "email": "staff@festa.example.org"
+        }
+      ],
+      "tables": null,
+      "tablesNote": null
+    },
+    {
+      "id": "s2",
+      "name": "남의 시트",
+      "kind": "sheet",
+      "mimeType": "application/vnd.google-apps.spreadsheet",
+      "link": "https://drive.google.com/open?id=s2",
+      "owner": "other@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": "2026-01-01T00:00:00Z",
+      "parent": null,
+      "sharedDrive": false,
+      "sharingVisible": false,
+      "permissions": [],
+      "tables": null,
+      "tablesNote": "error"
+    },
+    {
+      "id": "c1",
+      "name": "명단.csv",
+      "kind": "csv",
+      "mimeType": "text/csv",
+      "link": "https://drive.google.com/open?id=c1",
+      "owner": "lead@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": "2026-03-01T00:00:00Z",
+      "parent": null,
+      "sharedDrive": false,
+      "sharingVisible": true,
+      "permissions": [
+        {
+          "id": "u-lead",
+          "type": "user",
+          "role": "owner",
+          "email": "lead@festa.example.org",
+          "name": "김하늘"
+        }
+      ],
+      "tables": [
+        {
+          "columns": [
+            "이름, 성",
+            "학번",
+            "메모 \"비밀\""
+          ],
+          "records": 2,
+          "title": "명단.csv"
+        }
+      ],
+      "tablesNote": null
+    },
+    {
+      "id": "e1",
+      "name": "정산.xlsx",
+      "kind": "excel",
+      "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "link": "https://drive.google.com/open?id=e1",
+      "owner": "lead@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": null,
+      "parent": null,
+      "sharedDrive": false,
+      "sharingVisible": true,
+      "permissions": [
+        {
+          "id": "u-lead",
+          "type": "user",
+          "role": "owner",
+          "email": "lead@festa.example.org",
+          "name": "김하늘"
+        }
+      ],
+      "tables": null,
+      "tablesNote": "unsupported"
+    },
+    {
+      "id": "p1",
+      "name": "포스터.png",
+      "kind": "media",
+      "mimeType": "image/png",
+      "link": "https://drive.google.com/open?id=p1",
+      "owner": "lead@festa.example.org",
+      "created": "2024-03-01T09:00:00Z",
+      "modified": null,
+      "parent": "folder1",
+      "sharedDrive": false,
+      "sharingVisible": true,
+      "permissions": [
+        {
+          "id": "u-lead",
+          "type": "user",
+          "role": "owner",
+          "email": "lead@festa.example.org",
+          "name": "김하늘"
+        },
+        {
+          "id": "u-vendor",
+          "type": "user",
+          "role": "writer",
+          "email": "editor@vendor.example.com",
+          "name": "스튜디오 온",
+          "from": {
+            "id": "folder1",
+            "name": "2026 봄축제"
+          }
+        }
+      ],
+      "tables": null,
+      "tablesNote": null
+    }
+  ],
+  "since": null
+}
