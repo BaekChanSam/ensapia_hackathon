@@ -1,0 +1,14 @@
+{
+  "name": "riscope-demo-tools",
+  "private": true,
+  "description": "화면 캡처, 소개 PDF, 시연 영상, 로고 파일을 만드는 스크립트",
+  "scripts": {
+    "shots": "node shots.js",
+    "pdf": "node pdf.js",
+    "video": "node video.js",
+    "logo": "node logo.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
