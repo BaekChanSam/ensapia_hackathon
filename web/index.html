@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="계정 하나가 탈취되면 어떤 자료가 열리는지, 권한을 정리하면 그 범위가 얼마나 줄어드는지 미리 계산해 보는 데이터 유출 리허설. 가상 데이터로 동작합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Riscope">
+  <meta property="og:description" content="계정 하나가 탈취되면 어떤 자료가 열리는지, 권한을 정리하면 그 범위가 얼마나 줄어드는지 미리 계산해 봅니다. 가상 데이터로 동작합니다.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>Riscope</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="assets/assets/fonts/DynaPuff-Variable.ttf">
+
+  <style>
+    html, body { height: 100%; margin: 0; background: #FFFFFF; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      color: #000000; transition: opacity .25s ease;
+    }
+    @font-face { font-family: DynaPuff; font-weight: 400 700; font-display: block; src: url("assets/assets/fonts/DynaPuff-Variable.ttf"); }
+    #loading .name { display: flex; align-items: center; gap: 9px; font-family: DynaPuff, sans-serif; font-size: 28px; font-weight: 560; line-height: 1.15; }
+    #loading .note { font-size: 13px; color: #6E6E73; }
+    #loading.done { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <!-- Flutter 가 첫 화면을 그릴 때까지 보이는 화면 -->
+  <div id="loading" role="status" aria-live="polite">
+    <div class="name">
+      <svg width="33" height="33" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M47 4 C58 4 65 10 65 19 C65 30 53 33 50 42 C48 50 53 57 62 56 C71 55 75 45 85 45 C92 45 96 50 96 55 C94 79 75 96 50 96 C25 96 4 76 4 50 C4 25 22 4 47 4 Z" fill="#000000"/>
+      </svg>
+      Riscope
+    </div>
+    <div class="note">가상 조직의 권한 표를 읽고 있습니다</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      el.classList.add('done');
+      setTimeout(function () { el.remove(); }, 300);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
