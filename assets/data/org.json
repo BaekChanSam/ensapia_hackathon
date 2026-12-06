@@ -1,0 +1,1566 @@
+{
+ "org": {
+  "name": "한빛대학교 봄축제 운영위원회",
+  "kind": "가상 조직",
+  "eventEnded": "2026-05-22",
+  "today": "2026-12-03",
+  "classificationSource": "Claude 사전 분류 (열 이름 기준, 가상 데이터)"
+ },
+ "groups": [
+  {
+   "id": "g_all",
+   "name": "전체 운영위원"
+  },
+  {
+   "id": "g_exec",
+   "name": "임원단"
+  },
+  {
+   "id": "g_plan",
+   "name": "기획팀"
+  },
+  {
+   "id": "g_pr",
+   "name": "홍보팀"
+  },
+  {
+   "id": "g_ops",
+   "name": "운영팀"
+  },
+  {
+   "id": "g_fin",
+   "name": "회계"
+  },
+  {
+   "id": "g_ext",
+   "name": "외부 협력"
+  }
+ ],
+ "accounts": [
+  {
+   "id": "a01",
+   "name": "김하늘",
+   "role": "위원장",
+   "groups": [
+    "g_all",
+    "g_exec"
+   ],
+   "external": false
+  },
+  {
+   "id": "a02",
+   "name": "이서준",
+   "role": "부위원장",
+   "groups": [
+    "g_all",
+    "g_exec"
+   ],
+   "external": false
+  },
+  {
+   "id": "a03",
+   "name": "박지우",
+   "role": "기획팀장",
+   "groups": [
+    "g_all",
+    "g_plan"
+   ],
+   "external": false
+  },
+  {
+   "id": "a04",
+   "name": "최민서",
+   "role": "기획팀원",
+   "groups": [
+    "g_all",
+    "g_plan"
+   ],
+   "external": false
+  },
+  {
+   "id": "a05",
+   "name": "정도윤",
+   "role": "홍보팀장",
+   "groups": [
+    "g_all",
+    "g_pr"
+   ],
+   "external": false
+  },
+  {
+   "id": "a06",
+   "name": "강예린",
+   "role": "홍보팀원",
+   "groups": [
+    "g_all",
+    "g_pr"
+   ],
+   "external": false
+  },
+  {
+   "id": "a07",
+   "name": "윤시우",
+   "role": "운영팀장",
+   "groups": [
+    "g_all",
+    "g_ops"
+   ],
+   "external": false
+  },
+  {
+   "id": "a08",
+   "name": "임채원",
+   "role": "운영팀원",
+   "groups": [
+    "g_all",
+    "g_ops"
+   ],
+   "external": false
+  },
+  {
+   "id": "a09",
+   "name": "한지호",
+   "role": "회계 담당",
+   "groups": [
+    "g_all",
+    "g_fin"
+   ],
+   "external": false
+  },
+  {
+   "id": "a10",
+   "name": "오수아",
+   "role": "협찬 담당",
+   "groups": [
+    "g_all",
+    "g_plan"
+   ],
+   "external": false
+  },
+  {
+   "id": "a11",
+   "name": "스튜디오 온",
+   "role": "영상 외주 업체",
+   "groups": [
+    "g_ext"
+   ],
+   "external": true
+  },
+  {
+   "id": "a12",
+   "name": "송태민",
+   "role": "전년도 위원장",
+   "groups": [
+    "g_all"
+   ],
+   "external": false
+  }
+ ],
+ "resources": [
+  {
+   "id": "r01",
+   "name": "참가 신청자 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "학번",
+    "학과",
+    "연락처"
+   ],
+   "records": 1240,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "dept",
+     "phone"
+    ],
+    "rationale": "이름과 학번, 연락처가 한 행에 함께 있어 한 사람을 바로 특정할 수 있습니다."
+   }
+  },
+  {
+   "id": "r02",
+   "name": "참가 신청 폼 응답 원본",
+   "kind": "form",
+   "columns": [
+    "이름",
+    "학번",
+    "연락처",
+    "이메일",
+    "알레르기 여부"
+   ],
+   "records": 1240,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "phone",
+     "email",
+     "health"
+    ],
+    "rationale": "알레르기 여부는 건강에 관한 정보로 민감정보에 해당합니다. 이름·연락처와 함께 있어 특정인의 건강 상태가 드러납니다."
+   }
+  },
+  {
+   "id": "r03",
+   "name": "자원봉사자 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "학번",
+    "연락처",
+    "봉사 시간대"
+   ],
+   "records": 86,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "phone"
+    ],
+    "rationale": "이름, 학번, 연락처가 함께 있어 개인을 특정할 수 있습니다."
+   }
+  },
+  {
+   "id": "r04",
+   "name": "자원봉사 활동비 지급 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "은행",
+    "계좌번호",
+    "지급액"
+   ],
+   "records": 86,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "account"
+    ],
+    "rationale": "이름과 계좌번호가 함께 있어 금융 사기에 악용될 수 있는 조합입니다."
+   }
+  },
+  {
+   "id": "r05",
+   "name": "행사 보험 가입 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "생년월일",
+    "주민등록번호",
+    "연락처"
+   ],
+   "records": 132,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "birth",
+     "rrn",
+     "phone"
+    ],
+    "rationale": "주민등록번호는 고유식별정보입니다. 유출되면 바꿀 수 없어 가장 엄격하게 다뤄야 합니다."
+   }
+  },
+  {
+   "id": "r06",
+   "name": "의무실 이용 기록",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "학번",
+    "증상",
+    "조치 내용"
+   ],
+   "records": 23,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "health"
+    ],
+    "rationale": "증상과 조치 내용은 건강 정보(민감정보)이며, 이름·학번과 함께 기록돼 있습니다."
+   }
+  },
+  {
+   "id": "r07",
+   "name": "부스 운영 신청서",
+   "kind": "form",
+   "columns": [
+    "동아리명",
+    "대표자 이름",
+    "학번",
+    "연락처"
+   ],
+   "records": 48,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "phone"
+    ],
+    "rationale": "동아리 대표자의 이름, 학번, 연락처가 함께 있습니다."
+   }
+  },
+  {
+   "id": "r08",
+   "name": "부스 배치도",
+   "kind": "image",
+   "columns": [],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "배치 도면만 있고 사람에 관한 정보는 없습니다."
+   }
+  },
+  {
+   "id": "r09",
+   "name": "공연팀 연락처",
+   "kind": "sheet",
+   "columns": [
+    "팀명",
+    "대표자 이름",
+    "연락처"
+   ],
+   "records": 17,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone"
+    ],
+    "rationale": "대표자 이름과 연락처가 함께 있어 연락 가능한 개인을 특정할 수 있습니다."
+   }
+  },
+  {
+   "id": "r10",
+   "name": "초청 가수 계약서",
+   "kind": "doc",
+   "columns": [
+    "매니저 이름",
+    "연락처",
+    "계약 금액",
+    "서명"
+   ],
+   "records": 3,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "signature"
+    ],
+    "rationale": "매니저의 이름, 연락처와 자필 서명이 포함된 계약 문서입니다."
+   }
+  },
+  {
+   "id": "r11",
+   "name": "협찬사 담당자 연락처",
+   "kind": "sheet",
+   "columns": [
+    "회사명",
+    "담당자 이름",
+    "직함",
+    "연락처",
+    "이메일"
+   ],
+   "records": 21,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "email"
+    ],
+    "rationale": "회사 담당자의 이름, 연락처, 이메일이 함께 있습니다."
+   }
+  },
+  {
+   "id": "r12",
+   "name": "협찬 계약서 모음",
+   "kind": "folder",
+   "columns": [
+    "담당자 이름",
+    "서명",
+    "사업자등록번호"
+   ],
+   "records": 9,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "signature"
+    ],
+    "rationale": "담당자 이름과 서명이 있습니다. 사업자등록번호는 법인 정보라 개인정보로 분류하지 않았습니다."
+   }
+  },
+  {
+   "id": "r13",
+   "name": "경품 당첨자 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "연락처",
+    "배송 주소"
+   ],
+   "records": 30,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "address"
+    ],
+    "rationale": "이름, 연락처에 집 주소까지 있어 개인을 특정하고 찾아갈 수 있는 조합입니다."
+   }
+  },
+  {
+   "id": "r14",
+   "name": "경품 수령 확인서",
+   "kind": "scan",
+   "columns": [
+    "이름",
+    "학번",
+    "서명"
+   ],
+   "records": 30,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "signature"
+    ],
+    "rationale": "이름, 학번과 자필 서명이 스캔 이미지로 들어 있습니다."
+   }
+  },
+  {
+   "id": "r15",
+   "name": "예산안",
+   "kind": "sheet",
+   "columns": [
+    "항목",
+    "예산",
+    "집행액"
+   ],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "금액 항목만 있고 사람에 관한 정보는 없습니다."
+   }
+  },
+  {
+   "id": "r16",
+   "name": "지출 증빙 영수증",
+   "kind": "folder",
+   "columns": [
+    "결제자 이름",
+    "결제 일시",
+    "금액"
+   ],
+   "records": 64,
+   "classification": {
+    "piiTypes": [
+     "name"
+    ],
+    "rationale": "결제자 이름만 있고 다른 식별 정보와 결합돼 있지 않습니다."
+   }
+  },
+  {
+   "id": "r17",
+   "name": "운영위원회 회의록",
+   "kind": "doc",
+   "columns": [
+    "참석자 이름",
+    "안건",
+    "결정 사항"
+   ],
+   "records": 14,
+   "classification": {
+    "piiTypes": [
+     "name"
+    ],
+    "rationale": "참석자 이름만 적혀 있습니다."
+   }
+  },
+  {
+   "id": "r18",
+   "name": "운영위원 비상연락망",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "역할",
+    "연락처"
+   ],
+   "records": 12,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone"
+    ],
+    "rationale": "운영위원의 이름과 연락처가 함께 있습니다."
+   }
+  },
+  {
+   "id": "r19",
+   "name": "운영위원 지원서",
+   "kind": "folder",
+   "columns": [
+    "이름",
+    "학번",
+    "연락처",
+    "자기소개",
+    "증명사진"
+   ],
+   "records": 41,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "phone",
+     "photo"
+    ],
+    "rationale": "이름, 학번, 연락처에 얼굴 사진까지 있어 개인을 분명하게 특정할 수 있습니다."
+   }
+  },
+  {
+   "id": "r20",
+   "name": "포스터 시안",
+   "kind": "image",
+   "columns": [],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "디자인 시안이며 사람에 관한 정보는 없습니다."
+   }
+  },
+  {
+   "id": "r21",
+   "name": "홍보 영상 원본",
+   "kind": "video",
+   "columns": [
+    "인터뷰 출연자 얼굴"
+   ],
+   "records": 15,
+   "classification": {
+    "piiTypes": [
+     "photo"
+    ],
+    "rationale": "인터뷰 출연자의 얼굴이 담긴 영상입니다. 이름 등 다른 정보는 없습니다."
+   }
+  },
+  {
+   "id": "r22",
+   "name": "현장 사진 원본",
+   "kind": "folder",
+   "columns": [
+    "참가자 얼굴"
+   ],
+   "records": 820,
+   "classification": {
+    "piiTypes": [
+     "photo"
+    ],
+    "rationale": "참가자의 얼굴이 찍힌 사진입니다. 이름 등 다른 정보는 없습니다."
+   }
+  },
+  {
+   "id": "r23",
+   "name": "SNS 운영 계획",
+   "kind": "doc",
+   "columns": [
+    "게시 일정",
+    "문구"
+   ],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "게시 일정과 문구만 있습니다."
+   }
+  },
+  {
+   "id": "r24",
+   "name": "SNS 계정 로그인 메모",
+   "kind": "doc",
+   "columns": [
+    "계정 ID",
+    "비밀번호"
+   ],
+   "records": 3,
+   "classification": {
+    "piiTypes": [
+     "credential"
+    ],
+    "rationale": "공식 계정의 ID와 비밀번호가 평문으로 적혀 있습니다. 개인정보는 아니지만 계정이 추가로 탈취될 수 있습니다."
+   }
+  },
+  {
+   "id": "r25",
+   "name": "SNS 이벤트 응모자 명단",
+   "kind": "sheet",
+   "columns": [
+    "인스타그램 ID",
+    "이름",
+    "연락처"
+   ],
+   "records": 310,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "snsId"
+    ],
+    "rationale": "이름, 연락처에 SNS 계정까지 있어 온라인 활동과 개인을 연결할 수 있습니다."
+   }
+  },
+  {
+   "id": "r26",
+   "name": "만족도 설문 응답",
+   "kind": "form",
+   "columns": [
+    "학과",
+    "학년",
+    "자유 의견"
+   ],
+   "records": 402,
+   "classification": {
+    "piiTypes": [
+     "dept"
+    ],
+    "rationale": "학과와 학년만 있어 이것만으로는 한 사람을 특정하기 어렵습니다."
+   }
+  },
+  {
+   "id": "r27",
+   "name": "안전 관리 계획서",
+   "kind": "doc",
+   "columns": [
+    "구역",
+    "점검 항목"
+   ],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "구역과 점검 항목만 있습니다."
+   }
+  },
+  {
+   "id": "r28",
+   "name": "안전요원 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "연락처",
+    "자격증 번호"
+   ],
+   "records": 20,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "license"
+    ],
+    "rationale": "이름, 연락처와 자격증 번호가 함께 있습니다."
+   }
+  },
+  {
+   "id": "r29",
+   "name": "무대 일정표",
+   "kind": "sheet",
+   "columns": [
+    "시간",
+    "팀명"
+   ],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "시간과 팀명만 있습니다."
+   }
+  },
+  {
+   "id": "r30",
+   "name": "차량 등록 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "차량번호",
+    "연락처"
+   ],
+   "records": 37,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "plate"
+    ],
+    "rationale": "이름, 연락처와 차량번호가 함께 있습니다."
+   }
+  },
+  {
+   "id": "r31",
+   "name": "외부 업체 견적서",
+   "kind": "folder",
+   "columns": [
+    "업체명",
+    "담당자 이름",
+    "연락처"
+   ],
+   "records": 11,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone"
+    ],
+    "rationale": "업체 담당자의 이름과 연락처가 있습니다."
+   }
+  },
+  {
+   "id": "r32",
+   "name": "영상 외주 작업 폴더",
+   "kind": "folder",
+   "columns": [
+    "인터뷰 영상 사본"
+   ],
+   "records": 15,
+   "classification": {
+    "piiTypes": [
+     "photo"
+    ],
+    "rationale": "인터뷰 영상의 사본이 들어 있어 출연자의 얼굴이 담겨 있습니다."
+   }
+  },
+  {
+   "id": "r33",
+   "name": "분실물 접수 대장",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "연락처",
+    "물품"
+   ],
+   "records": 19,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone"
+    ],
+    "rationale": "분실물을 접수한 사람의 이름과 연락처가 있습니다."
+   }
+  },
+  {
+   "id": "r34",
+   "name": "미성년 참가자 보호자 동의서",
+   "kind": "scan",
+   "columns": [
+    "참가자 이름",
+    "생년월일",
+    "보호자 이름",
+    "보호자 연락처",
+    "서명"
+   ],
+   "records": 44,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "birth",
+     "phone",
+     "signature"
+    ],
+    "rationale": "미성년자의 이름과 생년월일, 보호자의 연락처와 서명이 함께 있습니다."
+   }
+  },
+  {
+   "id": "r35",
+   "name": "봉사 우수자 장학 추천 명단",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "학번",
+    "학과"
+   ],
+   "records": 5,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "dept"
+    ],
+    "rationale": "이름, 학번, 학과가 함께 있습니다."
+   }
+  },
+  {
+   "id": "r36",
+   "name": "전년도 참가자 명단 (2025)",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "학번",
+    "학과",
+    "연락처"
+   ],
+   "records": 1105,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "studentId",
+     "dept",
+     "phone"
+    ],
+    "rationale": "작년 참가자의 이름, 학번, 연락처가 그대로 남아 있습니다."
+   }
+  },
+  {
+   "id": "r37",
+   "name": "전년도 결산 보고서",
+   "kind": "doc",
+   "columns": [
+    "항목",
+    "금액"
+   ],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "금액 항목만 있습니다."
+   }
+  },
+  {
+   "id": "r38",
+   "name": "인수인계 문서",
+   "kind": "doc",
+   "columns": [
+    "담당자 이름",
+    "연락처",
+    "공용 계정 비밀번호"
+   ],
+   "records": 8,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone",
+     "credential"
+    ],
+    "rationale": "담당자 연락처와 함께 공용 계정의 비밀번호가 적혀 있습니다."
+   },
+   "unlocks": [
+    "a01"
+   ]
+  },
+  {
+   "id": "r39",
+   "name": "티켓 예매 내역",
+   "kind": "sheet",
+   "columns": [
+    "이름",
+    "연락처",
+    "결제 수단"
+   ],
+   "records": 560,
+   "classification": {
+    "piiTypes": [
+     "name",
+     "phone"
+    ],
+    "rationale": "예매자의 이름과 연락처가 있습니다. 결제 수단은 종류만 기록돼 있습니다."
+   }
+  },
+  {
+   "id": "r40",
+   "name": "공지사항 초안",
+   "kind": "doc",
+   "columns": [
+    "제목",
+    "본문"
+   ],
+   "records": 0,
+   "classification": {
+    "piiTypes": [],
+    "rationale": "공지 문구만 있습니다."
+   }
+  }
+ ],
+ "grants": [
+  {
+   "id": "p01",
+   "resource": "r08",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "부스 위치 공유",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p02",
+   "resource": "r17",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "회의 내용 공유",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p03",
+   "resource": "r18",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "비상 연락",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p04",
+   "resource": "r20",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "시안 의견 수렴",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p05",
+   "resource": "r23",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "게시 일정 공유",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p06",
+   "resource": "r27",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "안전 수칙 공유",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p07",
+   "resource": "r29",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "일정 공유",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p08",
+   "resource": "r40",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "공지 검토",
+   "lastAccessDays": 12,
+   "cleanupReason": null
+  },
+  {
+   "id": "p09",
+   "resource": "r01",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "행사 당일 입장 확인용",
+   "lastAccessDays": 195,
+   "cleanupReason": "행사 당일 입장 확인용으로 전체에 열었습니다. 행사 종료 후 195일이 지났고 그 뒤로 열람 기록이 없습니다."
+  },
+  {
+   "id": "p10",
+   "resource": "r36",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "작년 규모 참고용",
+   "lastAccessDays": 230,
+   "cleanupReason": "참고용으로 전체에 열어 둔 작년 명단입니다. 230일간 열람 기록이 없습니다."
+  },
+  {
+   "id": "p11",
+   "resource": "r15",
+   "granteeType": "group",
+   "grantee": "g_all",
+   "level": "view",
+   "reason": "예산 투명성 공개",
+   "lastAccessDays": 40,
+   "cleanupReason": null
+  },
+  {
+   "id": "p12",
+   "resource": "r02",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "신청 현황 확인",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p13",
+   "resource": "r05",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "보험 가입 결재",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p14",
+   "resource": "r10",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "계약 결재",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p15",
+   "resource": "r12",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "협찬 계약 결재",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p16",
+   "resource": "r19",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "운영위원 선발",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p17",
+   "resource": "r35",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "장학 추천 결재",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p18",
+   "resource": "r37",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "결산 참고",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p19",
+   "resource": "r38",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "인수인계",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p20",
+   "resource": "r11",
+   "granteeType": "group",
+   "grantee": "g_exec",
+   "level": "edit",
+   "reason": "협찬 현황 확인",
+   "lastAccessDays": 30,
+   "cleanupReason": null
+  },
+  {
+   "id": "p21",
+   "resource": "r02",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "신청 접수 관리",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p22",
+   "resource": "r07",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "부스 배정",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p23",
+   "resource": "r09",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "공연 섭외",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p24",
+   "resource": "r26",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "설문 분석",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p25",
+   "resource": "r34",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "미성년 참가 확인",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p26",
+   "resource": "r35",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "추천 명단 작성",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p27",
+   "resource": "r39",
+   "granteeType": "group",
+   "grantee": "g_plan",
+   "level": "edit",
+   "reason": "예매 현황 확인",
+   "lastAccessDays": 60,
+   "cleanupReason": null
+  },
+  {
+   "id": "p28",
+   "resource": "r21",
+   "granteeType": "group",
+   "grantee": "g_pr",
+   "level": "edit",
+   "reason": "영상 편집",
+   "lastAccessDays": 20,
+   "cleanupReason": null
+  },
+  {
+   "id": "p29",
+   "resource": "r22",
+   "granteeType": "group",
+   "grantee": "g_pr",
+   "level": "edit",
+   "reason": "사진 선별",
+   "lastAccessDays": 20,
+   "cleanupReason": null
+  },
+  {
+   "id": "p30",
+   "resource": "r23",
+   "granteeType": "group",
+   "grantee": "g_pr",
+   "level": "edit",
+   "reason": "게시물 작성",
+   "lastAccessDays": 20,
+   "cleanupReason": null
+  },
+  {
+   "id": "p31",
+   "resource": "r24",
+   "granteeType": "group",
+   "grantee": "g_pr",
+   "level": "edit",
+   "reason": "공식 계정 운영",
+   "lastAccessDays": 20,
+   "cleanupReason": null
+  },
+  {
+   "id": "p32",
+   "resource": "r25",
+   "granteeType": "group",
+   "grantee": "g_pr",
+   "level": "edit",
+   "reason": "이벤트 당첨자 선정",
+   "lastAccessDays": 20,
+   "cleanupReason": null
+  },
+  {
+   "id": "p33",
+   "resource": "r26",
+   "granteeType": "group",
+   "grantee": "g_pr",
+   "level": "edit",
+   "reason": "후기 콘텐츠 제작",
+   "lastAccessDays": 20,
+   "cleanupReason": null
+  },
+  {
+   "id": "p34",
+   "resource": "r03",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "봉사자 배치",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p35",
+   "resource": "r06",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "의무실 운영",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p36",
+   "resource": "r13",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "경품 배송",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p37",
+   "resource": "r14",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "수령 확인",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p38",
+   "resource": "r28",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "안전요원 배치",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p39",
+   "resource": "r30",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "차량 출입 관리",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p40",
+   "resource": "r33",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "분실물 처리",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p41",
+   "resource": "r34",
+   "granteeType": "group",
+   "grantee": "g_ops",
+   "level": "edit",
+   "reason": "현장 확인",
+   "lastAccessDays": 90,
+   "cleanupReason": null
+  },
+  {
+   "id": "p42",
+   "resource": "r04",
+   "granteeType": "group",
+   "grantee": "g_fin",
+   "level": "edit",
+   "reason": "활동비 지급",
+   "lastAccessDays": 25,
+   "cleanupReason": null
+  },
+  {
+   "id": "p43",
+   "resource": "r15",
+   "granteeType": "group",
+   "grantee": "g_fin",
+   "level": "edit",
+   "reason": "예산 관리",
+   "lastAccessDays": 25,
+   "cleanupReason": null
+  },
+  {
+   "id": "p44",
+   "resource": "r16",
+   "granteeType": "group",
+   "grantee": "g_fin",
+   "level": "edit",
+   "reason": "증빙 정리",
+   "lastAccessDays": 25,
+   "cleanupReason": null
+  },
+  {
+   "id": "p45",
+   "resource": "r31",
+   "granteeType": "group",
+   "grantee": "g_fin",
+   "level": "edit",
+   "reason": "견적 비교",
+   "lastAccessDays": 25,
+   "cleanupReason": null
+  },
+  {
+   "id": "p46",
+   "resource": "r39",
+   "granteeType": "group",
+   "grantee": "g_fin",
+   "level": "edit",
+   "reason": "매출 정산",
+   "lastAccessDays": 25,
+   "cleanupReason": null
+  },
+  {
+   "id": "p47",
+   "resource": "r12",
+   "granteeType": "group",
+   "grantee": "g_fin",
+   "level": "edit",
+   "reason": "협찬금 정산",
+   "lastAccessDays": 25,
+   "cleanupReason": null
+  },
+  {
+   "id": "p48",
+   "resource": "r32",
+   "granteeType": "group",
+   "grantee": "g_ext",
+   "level": "edit",
+   "reason": "영상 편집 작업",
+   "lastAccessDays": 150,
+   "cleanupReason": null
+  },
+  {
+   "id": "p49",
+   "resource": "r21",
+   "granteeType": "group",
+   "grantee": "g_ext",
+   "level": "view",
+   "reason": "편집용 원본 전달",
+   "lastAccessDays": 170,
+   "cleanupReason": "영상 납품이 끝난 뒤에도 원본 접근이 남아 있습니다. 170일간 열람 기록이 없습니다."
+  },
+  {
+   "id": "p50",
+   "resource": "r22",
+   "granteeType": "user",
+   "grantee": "a11",
+   "level": "view",
+   "reason": "하이라이트 영상 제작용",
+   "lastAccessDays": 170,
+   "cleanupReason": "영상 납품이 끝났는데 외부 업체에 사진 원본 820건이 열려 있습니다."
+  },
+  {
+   "id": "p51",
+   "resource": "r01",
+   "granteeType": "user",
+   "grantee": "a11",
+   "level": "view",
+   "reason": "문자 발송 대행 시 공유",
+   "lastAccessDays": 201,
+   "cleanupReason": "문자 발송 대행 때 외부 업체에 명단을 공유한 뒤 회수하지 않았습니다."
+  },
+  {
+   "id": "p52",
+   "resource": "r36",
+   "granteeType": "user",
+   "grantee": "a12",
+   "level": "edit",
+   "reason": "작년 명단 작성자",
+   "lastAccessDays": 230,
+   "cleanupReason": "전년도 위원장의 편집 권한이 임기가 끝난 뒤에도 남아 있습니다."
+  },
+  {
+   "id": "p53",
+   "resource": "r38",
+   "granteeType": "user",
+   "grantee": "a12",
+   "level": "edit",
+   "reason": "인수인계 작성자",
+   "lastAccessDays": 280,
+   "cleanupReason": "인수인계가 끝났는데 공용 계정 비밀번호가 적힌 문서의 편집 권한이 남아 있습니다."
+  },
+  {
+   "id": "p54",
+   "resource": "r37",
+   "granteeType": "user",
+   "grantee": "a12",
+   "level": "edit",
+   "reason": "결산 보고서 작성자",
+   "lastAccessDays": 300,
+   "cleanupReason": null
+  },
+  {
+   "id": "p55",
+   "resource": "r12",
+   "granteeType": "user",
+   "grantee": "a12",
+   "level": "view",
+   "reason": "작년 협찬 계약 참고",
+   "lastAccessDays": 300,
+   "cleanupReason": "임기가 끝난 전년도 위원장에게 올해 협찬 계약서가 열려 있습니다."
+  },
+  {
+   "id": "p56",
+   "resource": "r19",
+   "granteeType": "user",
+   "grantee": "a12",
+   "level": "view",
+   "reason": "선발 면접 참여",
+   "lastAccessDays": 260,
+   "cleanupReason": "운영위원 선발이 끝났는데 지원서 41건이 계속 열려 있습니다."
+  },
+  {
+   "id": "p57",
+   "resource": "r11",
+   "granteeType": "user",
+   "grantee": "a10",
+   "level": "edit",
+   "reason": "협찬사 연락",
+   "lastAccessDays": 15,
+   "cleanupReason": null
+  },
+  {
+   "id": "p58",
+   "resource": "r12",
+   "granteeType": "user",
+   "grantee": "a10",
+   "level": "edit",
+   "reason": "협찬 계약 진행",
+   "lastAccessDays": 35,
+   "cleanupReason": null
+  },
+  {
+   "id": "p59",
+   "resource": "r31",
+   "granteeType": "user",
+   "grantee": "a10",
+   "level": "view",
+   "reason": "협찬 물품 견적 확인",
+   "lastAccessDays": 120,
+   "cleanupReason": null
+  },
+  {
+   "id": "p60",
+   "resource": "r05",
+   "granteeType": "user",
+   "grantee": "a09",
+   "level": "view",
+   "reason": "보험료 납부 확인",
+   "lastAccessDays": 205,
+   "cleanupReason": "보험료 납부 확인이 끝났는데 주민등록번호가 있는 명단이 계속 열려 있습니다."
+  },
+  {
+   "id": "p61",
+   "resource": "r05",
+   "granteeType": "user",
+   "grantee": "a08",
+   "level": "view",
+   "reason": "행사 당일 가입 여부 확인",
+   "lastAccessDays": 195,
+   "cleanupReason": "행사 당일 확인용이었습니다. 행사 종료 후 195일이 지났고 그 뒤로 열람 기록이 없습니다."
+  },
+  {
+   "id": "p62",
+   "resource": "r13",
+   "granteeType": "user",
+   "grantee": "a06",
+   "level": "view",
+   "reason": "당첨자 발표 게시물 작성",
+   "lastAccessDays": 190,
+   "cleanupReason": "당첨자 발표가 끝났는데 배송 주소가 있는 명단이 계속 열려 있습니다."
+  },
+  {
+   "id": "p63",
+   "resource": "r01",
+   "granteeType": "user",
+   "grantee": "a05",
+   "level": "edit",
+   "reason": "안내 문자 발송",
+   "lastAccessDays": 196,
+   "cleanupReason": "안내 문자 발송이 끝난 뒤에도 편집 권한이 남아 있습니다."
+  },
+  {
+   "id": "p64",
+   "resource": "r10",
+   "granteeType": "user",
+   "grantee": "a03",
+   "level": "view",
+   "reason": "공연 일정 조율",
+   "lastAccessDays": 200,
+   "cleanupReason": "공연이 끝났는데 계약서 열람 권한이 남아 있습니다."
+  },
+  {
+   "id": "p65",
+   "resource": "r18",
+   "granteeType": "user",
+   "grantee": "a07",
+   "level": "edit",
+   "reason": "연락망 관리",
+   "lastAccessDays": 10,
+   "cleanupReason": null
+  },
+  {
+   "id": "p66",
+   "resource": "r04",
+   "granteeType": "user",
+   "grantee": "a01",
+   "level": "view",
+   "reason": "활동비 지급 결재",
+   "lastAccessDays": 180,
+   "cleanupReason": null
+  },
+  {
+   "id": "p67",
+   "resource": "r16",
+   "granteeType": "user",
+   "grantee": "a01",
+   "level": "view",
+   "reason": "지출 결재",
+   "lastAccessDays": 45,
+   "cleanupReason": null
+  },
+  {
+   "id": "p68",
+   "resource": "r06",
+   "granteeType": "user",
+   "grantee": "a02",
+   "level": "view",
+   "reason": "안전 사고 보고 확인",
+   "lastAccessDays": 194,
+   "cleanupReason": "사고 보고 확인이 끝났는데 건강 정보가 있는 기록이 계속 열려 있습니다."
+  },
+  {
+   "id": "p69",
+   "resource": "r25",
+   "granteeType": "user",
+   "grantee": "a04",
+   "level": "view",
+   "reason": "응모자 중복 확인",
+   "lastAccessDays": 188,
+   "cleanupReason": "중복 확인이 끝났는데 응모자 310건이 계속 열려 있습니다."
+  }
+ ]
+}
