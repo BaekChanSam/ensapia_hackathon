@@ -1,14 +1,23 @@
 // 소개 PDF(submission/Riscope_소개서.pdf)를 만듭니다.
-// 화면 캡처는 docs/screenshots 에서, 링크는 docs/links.json 에서 읽습니다.
-// 실행: cd tool/demo && node shots.js && node pdf.js
+//
+// 화면 그림은 실제 구글 드라이브를 점검한 결과 화면(docs/screenshots/drive)을 씁니다.
+// 링크는 docs/links.json 에서 읽습니다.
+// 실행: cd tool/demo && node shots-drive.js <점검결과.json> && node pdf.js
+//   --png 를 붙이면 쪽마다 docs/.intro-N.png 로도 남깁니다(확인용).
+//
+// 쓰는 말은 시연 영상과 맞춥니다. "공유 설정", "탈취", "민감 등급", "열 이름" 대신
+// "누가 볼 수 있는지", "해킹되면", "유출되면 피해가 큰 파일", "표의 맨 윗줄 제목"처럼 풀어 씁니다.
 const fs = require('fs');
 const path = require('path');
 const { ROOT, launch, markSvg, wordCss } = require('./lib');
 
-const SHOTS = path.join(ROOT, 'docs', 'screenshots');
+const SHOTS = path.join(ROOT, 'docs', 'screenshots', 'drive');
 const FONTS = path.join(ROOT, 'assets', 'fonts');
-const OUT = path.join(ROOT, 'submission', 'Riscope_소개서.pdf');
+const OUT = process.env.PDF_OUT || path.join(ROOT, 'submission', 'Riscope_소개서.pdf');
 const links = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'links.json'), 'utf8'));
+
+// 자동 테스트 수. flutter test 와 node --test scan/test/*.test.js 가 끝에 찍는 수입니다.
+const TESTS = { app: 130, scan: 61 };
 
 // 그림은 쪽에 넣은 뒤 보이는 부분만, 보이는 크기에 맞춰 다시 그립니다.
 // 캔버스에서 읽을 수 있도록 data URL 로 넣습니다.
@@ -19,16 +28,24 @@ const font = (w, file) =>
 const obj = (name) => 'data:image/png;base64,' +
   fs.readFileSync(path.join(ROOT, 'assets', 'objects', name + '.png')).toString('base64');
 
-/** 캡처의 일부만 잘라 보여 줍니다. 좌표는 1440x900 기준입니다. */
-const crop = (name, x, y, w, h, showW, cls = '') => {
+/**
+ * 캡처의 일부만 잘라 보여 줍니다. 좌표는 캡처를 찍은 화면 폭([base], 앱 화면은 1440) 기준입니다.
+ */
+const crop = (name, x, y, w, h, showW, cls = '', base = 1440) => {
   const k = showW / w;
   return `<div class="shot ${cls}" style="width:${showW}px;height:${Math.round(h * k)}px">
-    <img src="${img(name)}" style="width:${1440 * k}px;margin-left:${-x * k}px;margin-top:${-y * k}px"></div>`;
+    <img src="${img(name)}" style="width:${base * k}px;margin-left:${-x * k}px;margin-top:${-y * k}px"></div>`;
 };
+
+/** 그림과 그 아래 설명. 설명이 길어도 그림 폭을 넘지 않게 묶습니다. */
+const fig = (shot, w, ...caps) =>
+  `<div class="col" style="width:${w}px">${shot}${caps.map((c) => `<p class="cap">${c}</p>`).join('')}</div>`;
 
 const linkRows = [
   ['데모', links.demo], ['코드 저장소', links.repo], ['시연 영상', links.video],
-].filter(([, v]) => v).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+].filter(([, v]) => v).map(([k, v]) => `<tr><th>${k}</th><td><a href="${v}">${v}</a></td></tr>`).join('');
+
+const FAKE = '실제 구글 계정의 드라이브를 점검한 결과입니다. 안에 든 명단은 시연하려고 만든 가짜 명단입니다.';
 
 // 쪽마다 [바탕, 내용]. 바탕은 white, mist, night 가운데 하나입니다.
 const pages = [
@@ -41,155 +58,140 @@ const pages = [
    <img class="prop" src="${obj('card')}" style="right:196px;top:520px;width:214px">
    <div class="cover">
      <div class="brand">${markSvg(37)}<span class="word">Riscope</span></div>
-     <h1>계정 하나가 탈취되면<br>어디까지 열릴까요</h1>
-     <p class="lead">어떤 자료가 열리는지, 권한을 정리하면 그 범위가<br>얼마나 줄어드는지를 사고가 나기 전에 계산하는<br>데이터 유출 리허설입니다.</p>
+     <h1>지금 내 계정이 해킹되면<br>개인정보 몇 건이 유출될까요?</h1>
+     <p class="lead">대부분은 사고가 난 뒤에야 압니다.<br>Riscope는 구글 드라이브를 점검해 사고가 나기 전에 미리 세어 봅니다.</p>
      <p class="by">개발 트랙 제출 자료, 2026년 12월, 백찬샘</p>
    </div>`],
 
   // 2. 문제
-  ['white', `<h2>행사는 5월 22일에 끝났습니다.<br>12월에도 권한은 그대로입니다.</h2>
+  ['white', `<h2>몇 건이 유출되는지는<br>사고가 난 뒤에야 압니다</h2>
    <div class="cols">
      <div class="col w56">
-       <p>봄축제 운영위원회는 축제를 준비하면서 참가 신청자 명단, 보험 가입 명단, 현장 사진을 서로에게, 그리고 외주 업체에 열어 주었습니다. 축제가 끝난 뒤 그 권한을 거둔 사람은 없습니다.</p>
-       <p>이런 조직에는 보안 담당자가 없습니다. 그래서 "우리 계정 하나가 탈취되면 어디까지 열리는가"라는 질문에 답할 사람도, 도구도 없습니다.</p>
-       <p>모의 피싱 훈련은 누가 링크를 눌렀는지에서 끝나고, 권한 분석 도구는 큰 기업을 대상으로 합니다. 그 사이에 있는 작은 조직이 Riscope의 대상입니다.</p>
+       <p>동아리, 센터, 작은 회사는 회원 명단을 구글 드라이브에 올려 두고 여럿이 같이 씁니다. 행사가 끝나도 명단은 그대로 남고, 한번 열어 준 사람도 그대로 볼 수 있습니다.</p>
+       <p>담당자 한 사람의 계정이 해킹되면, 그 계정으로 볼 수 있던 명단이 전부 같이 유출됩니다. 그런데 내 계정으로 볼 수 있는 명단이 몇 개인지, 거기에 개인정보가 몇 건 들었는지는 평소에 세어 볼 방법이 마땅치 않습니다.</p>
+       <p>이런 곳에는 보안 담당자가 따로 없습니다. Riscope는 보안을 모르는 담당자가 혼자서 확인하고 정리할 수 있게 만들었습니다.</p>
      </div>
      <div class="col w44 facts">
-       <p>행사가 끝난 지 <b>195일</b>이 지났습니다.</p>
-       <p>일이 끝났는데 남아 있는 권한이 전체 69건 중 <b>16건</b>입니다.</p>
-       <p>납품을 마친 영상 외주 업체 계정으로 지금도 개인정보 레코드 <b>2,090건</b>이 열립니다.</p>
+       <p>내 계정으로 볼 수 있는 명단은 <b>몇 개</b>인가요?</p>
+       <p>그 안에 개인정보는 <b>몇 건</b> 들어 있나요?</p>
+       <p>로그인 없이 <b>누구나</b> 볼 수 있게 열어 둔 파일은 없나요?</p>
      </div>
    </div>
-   <img class="prop" src="${obj('calendar')}" style="right:176px;bottom:50px;width:204px">
-   <p class="foot">한빛대학교 봄축제 운영위원회는 꾸며 낸 조직입니다. 이 자료의 모든 숫자는 데모에 들어 있는 가상 데이터에서 나왔습니다.</p>`],
+   <img class="prop" src="${obj('docs')}" style="right:150px;bottom:40px;width:176px">`],
 
-  // 3. 해결
-  ['white', `<h2>리허설 한 번은 네 단계입니다</h2>
-   <div class="steps">
-     <div><img src="${obj('folder')}"><h3>노출 범위</h3><p>계정 하나를 골라 그 계정으로 열리는 자료, 개인정보 종류, 민감 등급을 봅니다. 숫자마다 계산 근거가 붙어 있습니다.</p></div>
-     <div><img src="${obj('toggle')}"><h3>권한 정리</h3><p>오래된 권한을 꺼 봅니다. 같은 사고 가정에서 범위가 얼마나 줄어드는지 바로 다시 계산합니다.</p></div>
-     <div><img src="${obj('mail')}"><h3>훈련 메일</h3><p>직원이 가짜 공유 알림 메일을 받습니다. 링크를 누르든 신고하든, 그 계정으로 열리는 범위를 바로 보여 줍니다.</p></div>
-     <div><img src="${obj('clipboard')}"><h3>리포트</h3><p>정리 전과 후를 한 장으로 모읍니다. 글자로 복사해 메신저나 메일에 붙일 수 있습니다.</p></div>
+  // 3. 해 주는 일
+  ['white', `<h2>사고가 나기 전에 세 가지를 알려 줍니다</h2>
+   <div class="steps three">
+     <div><img src="${obj('calc')}"><h3>얼마나</h3><p>내 계정이 해킹되면 개인정보가 몇 건 유출되는지 셉니다. 파일마다 개인정보가 든 줄 수를 더합니다.</p></div>
+     <div><img src="${obj('folder')}"><h3>어디가</h3><p>필요 이상으로 여러 사람에게 열려 있는 파일을 찾습니다. 주소만 알면 로그인 없이 누구나 볼 수 있는 파일이 여기에 듭니다.</p></div>
+     <div><img src="${obj('clipboard')}"><h3>무엇을</h3><p>어떤 파일을 지우고 닫아야 피해가 줄어드는지 알려 줍니다. 닫았다고 치고 다시 세어 본 뒤, 할 일을 문서로 정리합니다.</p></div>
    </div>
-   <p class="wide">직원이 훈련을 잘 마쳐도 과도한 권한은 그대로 남습니다. 반대로 직원이 같은 실수를 해도 권한이 정리돼 있으면 열리는 범위는 작습니다. 그래서 직원의 선택과 관리자의 권한 정리를 한 장의 화면에 이어 붙였습니다.</p>`],
+   <p class="wide">해킹을 완전히 막기는 어렵습니다. 그래서 Riscope는 해킹을 당해도 피해가 커지지 않게 하는 쪽을 봅니다.<br>내 계정으로 볼 수 있는 명단이 적으면, 유출되는 것도 적습니다.</p>`],
 
-  // 4. 노출 범위
-  ['white', `<h2>외주 업체 계정 하나로 열리는 자료 4개,<br>개인정보 2,090건</h2>
-   <div class="cols">
-     <div class="col">${crop('07-vendor.png', 170, 66, 1100, 834, 664)}</div>
-     <div class="col note">
-       <p>제목 문장 안의 계정 이름을 눌러, 탈취됐다고 볼 계정을 고릅니다.</p>
-       <p>자료 40개가 블록 하나씩입니다. 이 계정으로 열리는 블록에만 색이 들어옵니다. 색은 민감 등급이고 높이는 레코드 수입니다.</p>
-       <p>이 계정은 외부 협력 그룹 권한 2건과 개인 권한 2건으로 자료 4개에 닿습니다.</p>
-       <p>계산 근거를 누르면 더한 식이 나옵니다.<br><b>1,240 + 820 + 15 + 15 = 2,090건</b></p>
+  // 4. 점검: 버튼 한 번
+  ['mist', `<h2>버튼 한 번으로 내 드라이브를 점검합니다</h2>
+   <div class="cols tight">
+     ${fig(crop('01-check-sheet.png', 442, 183, 556, 535, 404, 'card'), 404,
+       "<b>Riscope에서</b> '드라이브 점검 시작'을 누릅니다.")}
+     ${fig(crop('17-scan-page.png', 0, 0, 560, 570, 404, 'card', 560), 404,
+       '<b>구글에서</b> 내 계정으로 로그인하고 허용을 누르면, 구글이 내 계정 안에서 점검 프로그램을 돌리고 결과 파일을 내려 줍니다.')}
+     <div class="col note stack">
+       <h3>결과 파일을 올리면 끝</h3>
+       <p>받은 결과 파일을 Riscope에 올립니다. 이 파일은 내 브라우저 안에서만 읽고 서버로 보내지 않습니다.</p>
+       <h3>명단의 내용은 가져가지 않습니다</h3>
+       <p>시연용 드라이브의 표 안에 다른 데서 안 쓰는 문구와 가짜 전화번호를 적어 두고, 결과 파일에 그 글자가 있는지 검사했습니다. 결과 파일에는 없었습니다.</p>
+       <h3>원래 있던 파일은 고치지 않습니다</h3>
+       <p>점검 프로그램의 코드는 저장소의 scan 폴더에 공개했습니다.</p>
      </div>
    </div>
-   <img class="prop" src="${obj('card')}" style="right:92px;bottom:52px;width:176px">`],
+   <p class="foot">${FAKE} 파일은 22개였습니다.</p>`],
 
-  // 5. 권한 정리
-  ['white', `<h2>남은 권한 3건을 회수하면<br>2,090건이 15건이 됩니다</h2>
+  // 5. 얼마나
+  ['white', `<h2>해킹되면 파일 16개, 개인정보 484건</h2>
    <div class="cols">
-     <div class="col">${crop('08-vendor-cleanup.png', 170, 66, 1100, 834, 664)}</div>
-     <div class="col note">
-       <p>회수한 권한은 세 건입니다.</p>
-       <p class="list">참가 신청자 명단 (문자 발송 대행 때 공유)<br>현장 사진 원본 (하이라이트 영상 제작용)<br>홍보 영상 원본 (편집용 원본 전달)</p>
-       <p>작업 폴더 하나만 남고, 닫힌 블록은 색이 빠져 회색으로 돌아갑니다.</p>
-       <p>권한 하나를 꺼도 다른 길이 남아 있으면 자료는 계속 열립니다. 그때는 어느 길이 남았는지 알려 줍니다.</p>
+     ${fig(crop('03-rehearsal.png', 170, 66, 1100, 828, 600), 600,
+       '블록 하나가 파일 하나입니다. 빨간색은 주민등록번호나 상담 기록처럼 유출되면 피해가 큰 파일이고, 높을수록 개인정보가 많이 든 파일입니다.')}
+     ${fig(crop('04-breakdown.png', 442, 73, 556, 432, 496, 'card ring'), 496,
+       "<b>어림한 숫자가 아닙니다.</b> 파일마다 개인정보가 몇 줄 들었는지 더한 값입니다. 화면에서 '계산 근거'를 누르면 어떤 파일에서 몇 건이 나왔는지 볼 수 있습니다.")}
+   </div>
+   <p class="foot">${FAKE}</p>`],
+
+  // 6. AI
+  ['white', `<h2>어떤 개인정보가 들었는지는 AI가 판단합니다</h2>
+   <div class="cols">
+     <div class="col w44">${crop('06-file.png', 442, 203, 556, 358, 486, 'card ring')}
+       <p class="cap">'상담 기록' 파일을 눌렀을 때의 화면입니다. AI가 표 제목마다 무엇으로 읽었는지, 왜 그렇게 봤는지 적혀 있습니다.</p>
+       <p class="cap"><b>AI가 읽는 것은 제목뿐입니다.</b> 점검 결과 파일에 든 파일 이름, 탭 이름, 표의 맨 윗줄 제목만 Claude에게 보냅니다. 명단에 적힌 실제 내용은 결과 파일에 처음부터 없습니다.</p>
      </div>
-   </div>
-   <img class="prop" src="${obj('key')}" style="right:96px;bottom:50px;width:184px">`],
-
-  // 6. 훈련 메일
-  ['mist', `<h2>훈련 메일: 눌렀다는 사실보다<br>열리는 범위를 보여 줍니다</h2>
-   <div class="cols">
-     <div class="col">${crop('09-training-mail.png', 670, 134, 606, 452, 392, 'card')}</div>
-     <div class="col">${crop('10-training-result.png', 670, 134, 606, 452, 392, 'card')}</div>
-     <div class="col note">
-       <p>영상 외주 업체 계정에 "접근 권한이 오늘 만료됩니다"라는 메일이 옵니다.</p>
-       <p>버튼을 누르면 훈련이었다고 알리고, 같은 메일로 계정이 실제로 탈취될 때 열리는 자료 4개와 개인정보 2,090건을 보여 줍니다.</p>
-       <p>신고를 골라도 같은 범위를 보여 줍니다. 훈련을 잘 마쳐도 계정에 붙은 권한은 그대로이기 때문입니다.</p>
-       <p>화면 안에서만 동작합니다. 실제 메일을 보내지 않고 선택을 밖으로 전송하지 않습니다.</p>
-     </div>
-   </div>
-   <img class="prop" src="${obj('mail')}" style="left:372px;top:444px;width:224px">`],
-
-  // 7. 조직 전체: 정리 전과 후를 나란히
-  ['night', `<h2>계정 12개를 하나씩 탈취됐다고 보고<br>같은 계산을 돌립니다</h2>
-   <div class="cols pair">
-     <div class="col">${crop('11-org.png', 250, 372, 920, 460, 540, 'bare')}
-       <p class="cap"><b>정리 전.</b> 계정 하나가 탈취되면 평균 3,610건이 열립니다.</p></div>
-     <div class="col">${crop('12-org-cleanup.png', 250, 399, 920, 460, 540, 'bare')}
-       <p class="cap"><b>정리 후보 16건을 모두 회수한 뒤.</b> 평균 1,231건으로 줄어듭니다.</p></div>
-   </div>
-   <div class="cols pair under">
-     <p>블록 하나가 자료 하나입니다. 더 많은 계정이 열 수 있는 자료일수록 밝습니다. 권한을 회수하면 그 자료에 닿는 계정이 줄어 블록이 어두워집니다.</p>
-     <p>먼저 회수할 권한 1번은 참가 신청자 명단을 전체 운영위원 그룹에 연 권한입니다. 이 한 건을 회수하면 계정 10개에서 명단이 닫힙니다.</p>
-   </div>
-   <img class="prop" src="${obj('lock')}" style="right:78px;top:30px;width:132px">`],
-
-  // 8. AI
-  ['white', `<h2>AI를 쓴 곳과 쓰지 않은 곳</h2>
-   <div class="cols">
-     <div class="col w56 stack">
-       <h3>AI가 한 일</h3>
-       <p>자료 40개의 열 이름을 Claude가 미리 읽고 개인정보 종류와 근거 문장을 적었습니다. "알레르기 여부"를 건강 정보로, "사업자등록번호"를 개인정보가 아닌 법인 정보로 가른 것이 그 예입니다. 화면 코드와 검산 스크립트는 Claude Code로 작성했습니다.</p>
-       <h3>규칙이 한 일</h3>
-       <p>민감 등급, 노출 범위, 정리 우선순위는 고정된 규칙과 집합 계산으로 냅니다. 앱은 실행 중에 AI를 부르지 않습니다. 같은 권한 표에서는 언제나 같은 숫자가 나오고, API 키가 필요 없으며, 자료가 밖으로 나가지 않습니다.</p>
-       <h3>둘을 맞춰 보는 장치</h3>
-       <p>같은 열 이름에서 낱말 21개를 찾는 키워드 규칙으로 AI 분류를 한 번 더 확인합니다. 지금 데이터에서는 40개가 모두 일치합니다. 둘이 다른 자료는 "검토 필요"로 표시해 사람이 보게 합니다.</p>
-     </div>
-     <div class="col">${crop('15-classification.png', 400, 66, 640, 700, 470, 'card ring')}</div>
-   </div>
-   <img class="prop" src="${obj('lens')}" style="left:560px;bottom:22px;width:216px">`],
-
-  // 9. 검증
-  ['white', `<h2>숫자는 세 가지 방법으로 맞춰 봤습니다</h2>
-   <div class="cols">
      <div class="col w56">
-       <table class="t">
-         <tr><th>계정</th><th>고른 이유</th><th class="r">스크립트</th><th class="r">앱</th><th class="r">정리 후</th></tr>
-         <tr><td>김하늘, 위원장</td><td>권한이 가장 넓은 임원</td><td class="r">22</td><td class="r">22</td><td class="r">20 / 20</td></tr>
-         <tr><td>송태민, 전년도 위원장</td><td>임기 뒤 권한이 남은 계정</td><td class="r">15</td><td class="r">15</td><td class="r">10 / 10</td></tr>
-         <tr><td>스튜디오 온, 외주 업체</td><td>그룹과 개인 권한이 섞인 외부 계정</td><td class="r">4</td><td class="r">4</td><td class="r">1 / 1</td></tr>
+       <h3>표 제목은 사람마다 다르게 적습니다</h3>
+       <table class="t big">
+         <tr><th>표에 적힌 제목</th><th>AI의 판단</th><th>낱말 목록으로 찾으면</th></tr>
+         <tr><td>보호자 HP</td><td>연락처</td><td>놓침</td></tr>
+         <tr><td>수급 여부</td><td>가정 형편</td><td>놓침</td></tr>
+         <tr><td>주민No</td><td>주민등록번호</td><td>놓침</td></tr>
+         <tr><td>반 이름</td><td>개인정보 아님</td><td>'이름'으로 잘못 읽음</td></tr>
+         <tr><td>은행나무반 인원</td><td>개인정보 아님</td><td>'계좌번호'로 잘못 읽음</td></tr>
        </table>
-       <p class="small">열 수 있는 자료 수. "스크립트"는 앱과 별개로 짠 Python 계산, "앱"은 화면이 쓰는 Dart 계산입니다.</p>
-       <p><b>별도 스크립트.</b> 노출 범위, 조직 평균, 정리 우선순위 16건을 Python으로 따로 계산해 앱 결과와 대조합니다.</p>
-       <p><b>손 검산.</b> 김하늘과 스튜디오 온 두 계정은 권한 표를 한 줄씩 따라가 직접 더했습니다.</p>
-       <p><b>자동 테스트 ${links.tests || 39}건.</b> 계산 19건과 화면 흐름 20건이 모두 통과합니다.</p>
+       <p>정답을 미리 정해 둔 표 제목 37개로 시험했습니다. '전화', '계좌' 같은 낱말이 들었는지 찾는 방식은 <b>16개</b>를 맞혔고, AI는 <b>36개</b>를 맞혔습니다.</p>
+       <p class="small">낱말 목록이 틀리기 쉬운 제목을 일부러 많이 넣은 시험이라, 실제 드라이브에서는 차이가 이보다 작습니다. AI가 틀린 하나는 건강 조사표의 '특이사항'입니다.</p>
+       <p class="small">AI는 여기 한 곳에만 씁니다. 몇 건인지, 누가 볼 수 있는지는 정해진 계산으로 세기 때문에 같은 결과 파일에서는 언제나 같은 숫자가 나옵니다. 화면 코드와 테스트는 Claude Code로 작성했습니다.</p>
      </div>
-     <div class="col w44">
-       <table class="t">
-         <tr><th></th><th>말하는 것</th><th>말하지 않는 것</th></tr>
-         <tr><td>노출 범위</td><td>권한 표에서 확인되는 자료와 건수</td><td>실제 열람이나 반출이 있었다</td></tr>
-         <tr><td>훈련 메일</td><td>그 상황에서 링크를 골랐다</td><td>계정이 탈취됐다</td></tr>
-         <tr><td>권한 회수</td><td>같은 가정에서 줄어든 범위</td><td>사고가 예방됐다</td></tr>
-         <tr><td>레코드 수</td><td>자료의 행 수 합계</td><td>피해자 수</td></tr>
-         <tr><td>민감 등급</td><td>자체 점검 기준</td><td>법적 판단</td></tr>
-       </table>
-       <p class="small">Python과 Dart 계산은 같은 규칙을 보고 만들었습니다. 규칙 자체가 틀리면 둘이 같은 숫자를 낼 수 있어 손 검산을 따로 했습니다.</p>
-     </div>
-   </div>
-   <img class="prop" src="${obj('calc')}" style="right:96px;bottom:44px;width:156px">`],
+   </div>`],
 
-  // 10. 구성과 한계
-  ['night', `<h2>지금 있는 것과 아직 없는 것</h2>
+  // 7. 어디가: 누구나 볼 수 있게 열어 둔 파일
+  ['white', `<h2>주소만 알면 누구나 보는 파일 6개, 개인정보 182건</h2>
+   <div class="cols">
+     ${fig(crop('10-play-link.png', 170, 66, 1100, 828, 548), 548,
+       '<b>닫기 전.</b> 파일 주소가 단체방에 한 번 퍼졌다고 해 봅니다. 로그인 없이 누구나 파일 6개를 볼 수 있고, 주민등록번호가 든 명단도 그 안에 있습니다.')}
+     ${fig(crop('12-play-again.png', 170, 66, 1100, 828, 548), 548,
+       '<b>명단 하나를 닫았다고 치고 다시.</b> 주민등록번호 명단은 더 이상 열리지 않고 182건이 148건이 됩니다. 실제로 닫기 전에 효과를 미리 확인합니다.')}
+   </div>
+   <p class="foot">해킹이 시작되는 '로그인을 다시 하라'는 메일도 훈련용으로 보여 줍니다. 속아서 누르면 훈련이었다고 알리고, 진짜였다면 몇 건이 유출됐을지 알려 줍니다. 실제 메일은 보내지 않습니다.</p>`],
+
+  // 8. 무엇을: 해야 할 일을 적은 문서
+  ['mist', `<h2>해야 할 일을 문서로 정리합니다</h2>
+   <div class="cols">
+     <div class="col">${crop('16-paper.png', 0, 0, 794, 752, 500, 'paper', 794)}</div>
+     <div class="col note">
+       <p>어떤 파일에 무엇이 들었고 왜 위험한지, 지워야 하는지 닫아야 하는지를 쉬운 말로 적습니다.</p>
+       <p>닫아야 하는 파일에는 구글 드라이브에서 어떤 메뉴를 누르면 되는지까지 적습니다. 해킹 자체를 막는 방법(2단계 인증 켜기, 다른 사이트와 같은 비밀번호 바꾸기)도 함께 적습니다.</p>
+       ${crop('14-report-close.png', 330, 126, 780, 300, 596, 'card')}
+       <p class="cap">PDF로 저장해 담당자끼리 돌려 볼 수 있습니다. Riscope가 드라이브를 직접 바꾸지는 않습니다. 정리는 본인이 합니다.</p>
+     </div>
+   </div>`],
+
+  // 9. 확인한 것과 아직 없는 것
+  ['night', `<h2>확인한 것, 아직 없는 것</h2>
    <div class="cols last">
      <div class="col w33">
-       <h3>지금 있는 것</h3>
-       <p class="list">Flutter Web 앱 하나, 외부 패키지 없음<br>가상 조직 데이터: 계정 12, 자료 40, 권한 69<br>한 장으로 이어지는 화면: 리허설, 훈련 메일, 조직 전체, 계산 기준, 리포트<br>Blender로 만든 3D 블록 무대 위에 권한 상태를 겹쳐 그리는 화면<br>자동 테스트 39건</p>
+       <h3>확인한 것</h3>
+       <p>실제 구글 계정에서 점검부터 결과 화면까지 끝까지 돌렸습니다. 시연 영상도 그 결과로 찍었습니다.</p>
+       <p>자동 테스트는 앱 ${TESTS.app}건, 점검 프로그램 ${TESTS.scan}건이 모두 통과합니다.</p>
+       <p>명단의 내용이 결과 파일에 들어가지 않는지, 표 안에 표시 문구를 심어 두고 검사했습니다.</p>
+       <p>예시 데이터의 숫자는 앱과 따로 짠 계산 스크립트와 맞춰 봅니다.</p>
+     </div>
+     <div class="col w33">
+       <h3>숫자가 뜻하는 것</h3>
+       <p>"볼 수 있는 범위"를 센 것입니다. 누가 실제로 열어 봤다는 뜻이 아닙니다.</p>
+       <p>건수는 표의 줄 수를 더한 것입니다. 같은 사람이 여러 파일에 있으면 여러 번 셉니다.</p>
+       <p>위험도는 스스로 점검하기 위한 기준입니다. 법적 판단이 아닙니다.</p>
      </div>
      <div class="col w33">
        <h3>아직 없는 것</h3>
-       <p class="list">Google Workspace 같은 실제 권한 표 연동<br>실제 훈련 메일 발송과 선택 기록<br>올린 문서를 그 자리에서 분류하는 기능<br>그룹에서 사람을 빼는 방식의 정리<br>휴대폰 화면 (지금은 데스크톱 전용)</p>
-     </div>
-     <div class="col w33">
-       <h3>다음에 할 일</h3>
-       <p>교내 조직 한 곳의 승인을 받아 실제 권한 표로 같은 계산을 돌려 보는 것입니다.</p>
-       ${linkRows ? `<table class="t links">${linkRows}</table>` : ''}
+       <p>점검 프로그램은 아직 구글의 심사를 받기 전이라, 처음 허용할 때 '확인되지 않은 앱'이라는 안내가 나옵니다.</p>
+       <p>AI 판단은 결과 파일에 따로 붙이는 단계입니다. 붙이지 않은 파일은 낱말 목록과 전화번호나 주민등록번호 같은 숫자 모양으로 판단합니다.</p>
+       <p>실제 계정으로는 파일 22개짜리 시연용 드라이브 하나만 돌려 봤습니다.</p>
+       <p>데스크톱 화면 전용입니다.</p>
      </div>
    </div>
-   <img class="prop" src="${obj('toggle')}" style="right:84px;bottom:56px;width:250px">
-   <img class="prop" src="${obj('sheet')}" style="right:352px;bottom:34px;width:170px">`],
+   <div class="closing">
+     <div class="brand">${markSvg(30, '#fff')}<span class="word">Riscope</span></div>
+     <p>해킹을 당해도 피해가 커지지 않게<br>미리 확인하고, 미리 정리합니다</p>
+   </div>
+   ${linkRows
+    ? `<div class="linkbox"><table class="t links">${linkRows}</table></div>`
+    : `<img class="prop" src="${obj('toggle')}" style="right:92px;bottom:64px;width:230px">`}`],
 ];
 
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
@@ -249,8 +251,29 @@ table.t{border-collapse:collapse;width:100%;margin-bottom:12px;border-top:1.5px 
 .pair{gap:56px}.pair>p{flex:1 1 0}
 p.cap{margin:14px 0 0;font-size:15.5px}
 .under{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
-.last h3{font-size:21px;margin-bottom:14px;padding-top:20px;border-top:1.5px solid #fff}
-.last p{font-size:17px}
+.last h3{font-size:21px;margin-bottom:16px;padding-top:20px;border-top:1.5px solid #fff}
+.last p{font-size:15.5px;line-height:1.65;margin-bottom:13px}
+.cols.tight{gap:32px}
+.shot.paper{border-radius:5px;background:#fff;box-shadow:0 14px 44px rgba(0,0,0,.14)}
+.t.big th,.t.big td{font-size:15px;padding:11px 14px 11px 0}
+.t.big th{font-size:13px}
+.t.big{margin-bottom:18px}
+.col>p.cap+p.cap{margin-top:10px}
+.note .shot{margin-top:20px}
+.steps.three img{height:128px;margin-bottom:20px}
+.steps.three div{padding-top:30px;padding-bottom:22px}
+.steps.three h3{font-size:27px}
+.steps.three p{font-size:16.5px}
+.steps.three+p.wide{margin-top:44px;font-size:19px}
+.facts p{font-size:23px;padding:24px 0 26px}
+a{color:inherit;text-decoration:none}
+.linkbox{position:absolute;right:72px;bottom:62px;width:548px}
+.linkbox .t.links{margin:0}
+.linkbox .t th{white-space:nowrap;width:104px;font-size:13px;padding:12px 12px 12px 0}
+.linkbox .t td{white-space:nowrap;word-break:normal;font-size:14.5px;padding:12px 0}
+.closing{position:absolute;left:72px;bottom:62px}
+.closing .brand{font-size:25px;gap:8px;margin-bottom:18px}
+.closing p{font-size:31px;line-height:1.42;letter-spacing:-.8px;font-weight:600;color:#fff;margin:0}
 </style></head><body>
 ${pages.map(([bg, p], i) => `<section class="page ${bg}">${p}${i ? `<div class="no">Riscope ${i + 1}</div>` : ''}</section>`).join('\n')}
 </body></html>`;
