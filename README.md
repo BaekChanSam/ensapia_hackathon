@@ -11,7 +11,7 @@
 
 데모: https://baekchansam.github.io/ensapia_hackathon/ (데스크톱 브라우저용)
 
-소개 자료: [소개서 PDF](submission/Riscope_소개서.pdf), [시연 영상](submission/Riscope_시연영상.mp4)
+소개 자료: [소개서 PDF](submission/Riscope_소개서.pdf), [시연 영상(YouTube)](https://youtu.be/EvVU2DgVDJM)
 
 ![첫 화면](docs/screenshots/01-hero.png)
 
