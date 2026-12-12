@@ -23,13 +23,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          # 개발하고 테스트한 버전으로 고정합니다. 최신 stable(3.50)은 material.dart 를 폐기 예고로 표시해 analyze 가 실패합니다.
+          flutter-version: 3.47.5
           channel: stable
           cache: true
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
       # 프로젝트 페이지는 /저장소이름/ 아래에서 열리므로 base-href 를 맞춥니다.
-      - run: flutter build web --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/"
+      # 드라이브 점검 주소는 저장소에 적지 않고 저장소 변수 SCAN_URL (Settings > Secrets and variables > Actions > Variables)로 넣습니다.
+      # 변수가 없으면 "내 드라이브로 해 보기"는 결과 파일을 고르는 창만 엽니다.
+      - run: flutter build web --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/" --dart-define=SCAN_URL=${{ vars.SCAN_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
