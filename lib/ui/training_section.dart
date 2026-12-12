@@ -314,7 +314,10 @@ class _Result extends StatelessWidget {
           style: tsBody.copyWith(fontSize: 15.5, fontFeatures: tabular),
         ),
         const SheetLabel('이 메일에서 볼 수 있었던 단서'),
-        clue('보낸 주소 drive-share-notice.example 은 운영위원회가 쓰는 주소가 아닙니다.'),
+        clue(
+          '보낸 주소 drive-share-notice.example 은 '
+          '${data.org.isSample ? '운영위원회가' : '구글이'} 쓰는 주소가 아닙니다.',
+        ),
         clue('"오늘 만료", "전체 정지"처럼 서두르게 만드는 말이 있습니다.'),
         clue('문서를 여는 링크가 아니라 계정 확인(로그인)을 요구합니다.'),
         const SizedBox(height: 16),

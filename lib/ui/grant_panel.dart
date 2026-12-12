@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../exposure.dart';
 import '../labels.dart';
 import '../models.dart';
+import '../report.dart' show groupLabel;
 import 'common.dart';
 import 'theme.dart';
 
@@ -33,7 +34,7 @@ String? otherOpenPath(
   final others = after.paths[g.resource];
   if (others == null || others.isEmpty) return null;
   final o = others.first;
-  return o.isGroup ? '${data.group(o.grantee).name} 그룹' : '개인 권한';
+  return o.isGroup ? groupLabel(data, o.grantee) : '개인 권한';
 }
 
 /// 이 계정에 닿는 권한 전체. 창이 열려 있는 동안의 변경을 직접 들고 있다가 바깥에도 알립니다.

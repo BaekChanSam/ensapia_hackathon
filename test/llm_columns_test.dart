@@ -303,7 +303,7 @@ void main() {
       expect(after.records, 40);
       expect(
         after.rationale,
-        contains("'상담 내용' 열은 낱말 규칙에는 없지만 LLM 이 상담 기록(으)로 읽었습니다 (시험용 이유)."),
+        contains("'상담 내용' 열은 AI 가 상담 기록으로 읽었습니다 (시험용 이유)."),
       );
     });
 
@@ -314,10 +314,7 @@ void main() {
       expect(before.records, 15);
       expect(after.piiTypes, isEmpty);
       expect(after.records, 0);
-      expect(
-        after.rationale,
-        contains("'프로그램 이름' 열은 낱말 규칙에 걸리지만 LLM 이 개인정보가 아니라고 읽었습니다"),
-      );
+      expect(after.rationale, contains("'프로그램 이름' 열은 AI 가 개인정보가 아니라고 읽었습니다"));
     });
 
     test('규칙과 똑같이 읽은 열은 규칙이 찾은 것으로 남고, 판단이 없는 표는 규칙으로 읽는다', () {
@@ -384,5 +381,53 @@ void main() {
         (Platform.environment['ANTHROPIC_AUTH_TOKEN'] ?? '').isEmpty) {
       expect(sendFromEnvironment(), isNull);
     }
+  });
+
+  group('Claude Code 헤드리스 모드', () {
+    final tables = [
+      const TableRef(id: 0, file: '명단', tab: '', columns: ['학생명', '반']),
+    ];
+
+    test('시스템 프롬프트에 답의 스키마를 글로 덧붙인다', () {
+      final prompt = claudeCodeSystemPrompt(classifierRequest(tables));
+      expect(prompt, startsWith(classifierSystemPrompt));
+      expect(prompt, contains('"additionalProperties":false'));
+      expect(prompt, contains('JSON 하나만'));
+    });
+
+    test('코드 블록이나 앞뒤 말이 붙은 답에서도 JSON 을 꺼낸다', () {
+      expect(jsonFromReply('```json\n{"tables":[]}\n```'), '{"tables":[]}');
+      expect(jsonFromReply('답입니다: {"a":{"b":1}} 끝'), '{"a":{"b":1}}');
+      expect(() => jsonFromReply('모르겠습니다'), throwsFormatException);
+    });
+
+    test('출력을 API 응답 모양으로 옮기면 같은 코드로 읽힌다', () {
+      final response = responseFromClaudeCode({
+        'subtype': 'success',
+        'is_error': false,
+        'result': '```json\n{"tables":[{"id":0,"columns":[{"i":0,"kinds":["name"],"why":"학생 이름"},{"i":1,"kinds":[],"why":"반 이름"}]}]}\n```',
+        'modelUsage': {classifierModel: {}},
+      });
+      expect(response['via'], viaClaudeCode);
+      final got = readClassifierResponse(response, tables);
+      expect(got[0]!.map((v) => v.kinds), [
+        ['name'],
+        <String>[],
+      ]);
+    });
+
+    test('실패한 출력은 오류로 알린다', () {
+      expect(
+        () => responseFromClaudeCode({
+          'subtype': 'error_during_execution',
+          'is_error': true,
+        }),
+        throwsFormatException,
+      );
+    });
+
+    test('--claude-code 를 붙이면 열쇠 없이도 보내는 함수를 고른다', () {
+      expect(pickSend(['--run', '--claude-code'])!.$2, viaClaudeCode);
+    });
   });
 }

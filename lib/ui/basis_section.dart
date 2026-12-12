@@ -4,7 +4,10 @@ import 'package:flutter/services.dart';
 import '../classification_check.dart';
 import '../labels.dart';
 import '../models.dart';
+import '../platform/open_url.dart';
+import '../platform/print_doc.dart';
 import '../report.dart';
+import '../scan_import.dart' show ImportReport;
 import 'app_shell.dart' show barHeight;
 import 'classification_sheet.dart';
 import 'common.dart';
@@ -87,8 +90,11 @@ class _BasisSectionState extends State<BasisSection> {
       ),
       (
         '계산이 맞는지 어떻게 확인했나요?',
-        '노출 범위와 정리 효과를 앱 코드와 별개인 스크립트(tool/build_data.py)로도 계산해, '
-            '자동 테스트에서 두 값을 대조합니다.',
+        data.org.isSample
+            ? '노출 범위와 정리 효과를 앱 코드와 별개인 스크립트(tool/build_data.py)로도 계산해, '
+                  '자동 테스트에서 두 값을 대조합니다.'
+            : '예시 조직 데이터로 노출 범위와 정리 효과를 앱 코드와 별개인 스크립트(tool/build_data.py)로도 계산해, '
+                  '자동 테스트에서 두 값을 대조합니다. 올린 스캔 파일도 같은 계산 코드로 셉니다.',
         null,
       ),
       if (!data.org.isSample)
@@ -245,7 +251,8 @@ class _Question extends StatelessWidget {
   }
 }
 
-/// 리허설 결과를 한 장으로 정리한 흰 종이. 같은 내용을 글자로 복사할 수 있습니다.
+/// 점검 결과를 정리한 흰 종이: 무엇이 열리는지, 왜 위험한지, 무엇을 하면 되는지.
+/// 같은 내용을 PDF 로 저장하거나 글자로 복사할 수 있습니다.
 class ReportSection extends StatelessWidget {
   const ReportSection({
     super.key,
@@ -254,26 +261,25 @@ class ReportSection extends StatelessWidget {
     required this.revoked,
     required this.training,
     required this.onRevokeAll,
+    this.scan,
   });
 
   final OrgData data;
   final Account account;
   final Set<String> revoked;
   final TrainingChoice? training;
-  final void Function(Iterable<String> ids) onRevokeAll;
 
-  static const _shown = 4;
+  /// 드라이브 스캔을 올렸을 때의 읽기 결과. PDF 의 "읽는 법"에 적습니다.
+  final ImportReport? scan;
+  final void Function(Iterable<String> ids) onRevokeAll;
 
   @override
   Widget build(BuildContext context) {
     final r = buildReport(data, account, revoked: revoked, training: training);
-
-    String change(int b, int a, String unit) => b == a
-        ? '${formatNumber(a)}$unit'
-        : '${formatNumber(b)} → ${formatNumber(a)}$unit';
+    final g = buildGuide(r, scan: scan);
 
     Future<void> copy() async {
-      await Clipboard.setData(ClipboardData(text: reportText(r)));
+      await Clipboard.setData(ClipboardData(text: reportText(r, scan: scan)));
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -304,121 +310,86 @@ class ReportSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     KText(
-                      '${account.name} 계정 리허설 리포트',
+                      g.title,
                       style: tsLargeTitle.copyWith(
                         fontSize: 34,
                         letterSpacing: -1.0,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 16),
                     KText(
-                      '${data.org.name}, ${account.role}\n'
-                      '기준일 ${data.org.today}. 훈련 메일 체험: ${trainingLabel(training)}.',
-                      style: tsSub,
+                      g.lead,
+                      style: tsBody.copyWith(fontWeight: FontWeight.w600),
                     ),
+                    const SizedBox(height: 8),
+                    const KText(ReportGuide.ways, style: tsSub),
                     const SizedBox(height: 22),
                     Wrap(
                       spacing: 10,
                       runSpacing: 10,
                       children: [
-                        PrimaryButton('글자로 복사', onPressed: copy),
-                        if (r.remainingCandidates.isNotEmpty)
-                          QuietButton(
-                            '남은 정리 후보 ${formatNumber(r.remainingCandidates.length)}건 회수',
-                            onPressed: () => onRevokeAll([
-                              for (final g in r.remainingCandidates) g.id,
-                            ]),
-                          ),
+                        PrimaryButton(
+                          'PDF로 저장',
+                          onPressed: () =>
+                              printDocument(reportHtml(r, scan: scan)),
+                        ),
+                        QuietButton('글자로 복사', onPressed: copy),
                       ],
                     ),
-                    _Group(
-                      title: '노출 범위',
-                      trailing: r.revokedGrants.isEmpty
-                          ? '권한 정리 전'
-                          : '권한 정리 전 → 후',
-                      children: [
-                        _Line(
-                          '개인정보 레코드',
-                          change(r.before.records, r.after.records, '건'),
-                          note: reductionText(
-                            r.before.records,
-                            r.after.records,
-                          ),
-                        ),
-                        _Line(
-                          '열 수 있는 자료',
-                          change(r.before.resources, r.after.resources, '개'),
-                        ),
-                        _Line(
-                          '민감 등급 높음 자료',
-                          change(r.before.high, r.after.high, '개'),
-                        ),
-                      ],
+                    const SizedBox(height: 8),
+                    _Heading(
+                      g.groupsTitle,
+                      g.groups.isEmpty
+                          ? '이 계정으로 열리는 개인정보 자료가 없습니다.'
+                          : ReportGuide.groupsIntro,
                     ),
-                    _Group(
-                      title:
-                          '회수했다고 가정한 권한 ${formatNumber(r.revokedGrants.length)}건',
-                      children: [
-                        if (r.revokedGrants.isEmpty)
-                          const _Empty('아직 회수한 권한이 없습니다.'),
-                        for (final g in r.revokedGrants.take(_shown))
-                          _Line(
-                            data.resource(g.resource).name,
-                            granteeText(data, g),
-                          ),
-                        if (r.revokedGrants.length > _shown)
-                          _Empty(
-                            '그 밖에 ${formatNumber(r.revokedGrants.length - _shown)}건은 복사한 글에 들어 있습니다.',
-                          ),
-                      ],
-                    ),
-                    _Group(
-                      title:
-                          '정리 뒤에도 열리는 민감 등급 높음 자료 ${formatNumber(r.remainingHigh.length)}개',
-                      children: [
-                        if (r.remainingHigh.isEmpty)
-                          const _Empty('남아 있는 민감 등급 높음 자료가 없습니다.'),
-                        for (final x in r.remainingHigh.take(_shown))
-                          _Line(x.name, '${formatNumber(x.records)}건'),
-                        if (r.remainingHigh.length > _shown)
-                          _Empty(
-                            '그 밖에 ${formatNumber(r.remainingHigh.length - _shown)}개는 복사한 글에 들어 있습니다.',
-                          ),
-                      ],
-                    ),
-                    _Group(
-                      title: '조직 전체',
-                      trailing: '계정 ${formatNumber(data.accounts.length)}개 기준',
-                      children: [
-                        _Line(
-                          '계정 하나가 탈취될 때 열리는 레코드 평균',
-                          change(
-                            r.orgBefore.averageRecords,
-                            r.orgAfter.averageRecords,
-                            '건',
-                          ),
-                          note: reductionText(
-                            r.orgBefore.averageRecords,
-                            r.orgAfter.averageRecords,
-                          ),
+                    for (final group in g.groups)
+                      _Group(
+                        title: group.title,
+                        children: [
+                          _Pairs([
+                            ('왜 위험한가', group.kind.why),
+                            ('이렇게 하세요', group.kind.advice),
+                          ]),
+                          for (final i in group.items)
+                            _Line(
+                              i.resource.name,
+                              '위험도 ${gradeLabel(i.grade)}',
+                              sub: insideText(i.resource),
+                              note: i.cut ? '공유도 끊으세요' : null,
+                            ),
+                        ],
+                      ),
+                    if (g.plainText case final t?) ...[
+                      const SizedBox(height: 18),
+                      KText(t, style: tsCaption),
+                    ],
+                    if (g.cuts.isNotEmpty) ...[
+                      _Heading(g.cutsTitle, g.cutIntro),
+                      for (final (n, c) in g.cuts.indexed)
+                        _Group(
+                          title: '${n + 1}. ${c.resource.name}',
+                          trailing: c.resource.hasPii
+                              ? insideText(c.resource)
+                              : null,
+                          children: [
+                            _Pairs([
+                              for (final t in c.grants) ...[
+                                ('열려 있는 대상', t.who),
+                                if (t.why case final why?) ('끊어야 하는 이유', why),
+                                ('끊는 방법', t.how),
+                              ],
+                            ], link: c.resource.link),
+                          ],
                         ),
-                        _Line(
-                          '민감 등급 높음 자료에 닿는 계정',
-                          change(
-                            r.orgBefore.accountsReachingHigh,
-                            r.orgAfter.accountsReachingHigh,
-                            '개',
-                          ),
-                        ),
-                      ],
+                    ],
+                    const _Heading(
+                      ReportGuide.accountTitle,
+                      ReportGuide.accountIntro,
                     ),
-                    const SizedBox(height: 28),
-                    const KText(
-                      '권한 표에서 확인되는 범위만 계산했습니다. 실제 열람이나 반출이 있었다는 뜻이 아닙니다. '
-                      '레코드 수는 자료의 행 수 합계이며 사람 수와 다릅니다. '
-                      '민감 등급은 자체 점검 기준이며 법적 판단이 아닙니다.',
-                      style: tsCaption,
-                    ),
+                    const _Bullets(ReportGuide.accountTips),
+                    const _Heading(ReportGuide.notesTitle, null),
+                    _Bullets(g.notes),
                   ],
                 ),
               ),
@@ -426,6 +397,29 @@ class ReportSection extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 리포트의 큰 묶음 제목과 그 아래 한두 문장.
+class _Heading extends StatelessWidget {
+  const _Heading(this.title, this.intro);
+
+  final String title;
+  final String? intro;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 44),
+        KText(title, style: tsTitle),
+        if (intro != null) ...[
+          const SizedBox(height: 6),
+          KText(intro!, style: tsSub),
+        ],
+      ],
     );
   }
 }
@@ -443,7 +437,7 @@ class _Group extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 36),
+        const SizedBox(height: 28),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
@@ -464,39 +458,92 @@ class _Group extends StatelessWidget {
   }
 }
 
-/// 왼쪽에 이름, 오른쪽에 값을 둔 한 줄.
-class _Line extends StatelessWidget {
-  const _Line(this.label, this.value, {this.note});
+/// 왼쪽에 물음, 오른쪽에 답을 둔 줄들. [link] 가 있으면 맨 아래에 파일을 여는 글자를 둡니다.
+class _Pairs extends StatelessWidget {
+  const _Pairs(this.pairs, {this.link});
 
-  final String label;
-  final String value;
-
-  /// 값 옆에 붙이는 줄어든 비율.
-  final String? note;
+  final List<(String, String)> pairs;
+  final String? link;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 13),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: KText(label, style: tsBody.copyWith(fontSize: 15.5))),
-          const SizedBox(width: 16),
-          if (note != null) ...[
-            KText(note!, style: tsSub.copyWith(fontFeatures: tabular)),
-            const SizedBox(width: 10),
-          ],
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 240),
-            child: KText(
-              value,
-              textAlign: TextAlign.right,
-              style: tsBody.copyWith(
-                fontSize: 15.5,
-                fontWeight: FontWeight.w600,
-                fontFeatures: tabular,
+          for (final (i, (label, text)) in pairs.indexed)
+            Padding(
+              padding: EdgeInsets.only(top: i == 0 ? 0 : 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 132,
+                    child: KText(label, style: tsSub.copyWith(fontSize: 15.5)),
+                  ),
+                  Expanded(
+                    child: KText(text, style: tsBody.copyWith(fontSize: 15.5)),
+                  ),
+                ],
               ),
             ),
+          if (link != null)
+            Padding(
+              padding: const EdgeInsets.only(left: 130, top: 6),
+              child: TextLink('드라이브에서 파일 열기', onTap: () => openUrl(link!)),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 자료 한 줄. 왼쪽에 이름과 들어 있는 것, 오른쪽에 위험도.
+class _Line extends StatelessWidget {
+  const _Line(this.label, this.value, {this.sub, this.note});
+
+  final String label;
+  final String value;
+
+  /// 이름 아래에 작게 적는 글.
+  final String? sub;
+
+  /// 값 왼쪽에 굵게 적는 할 일.
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 11),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                KText(
+                  label,
+                  style: tsBody.copyWith(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (sub != null) KText(sub!, style: tsCaption),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          if (note != null) ...[
+            KText(
+              note!,
+              style: tsSub.copyWith(color: ink, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(width: 14),
+          ],
+          SizedBox(
+            width: 84,
+            child: KText(value, textAlign: TextAlign.right, style: tsSub),
           ),
         ],
       ),
@@ -504,16 +551,44 @@ class _Line extends StatelessWidget {
   }
 }
 
-class _Empty extends StatelessWidget {
-  const _Empty(this.text);
+/// 점을 찍은 줄들.
+class _Bullets extends StatelessWidget {
+  const _Bullets(this.items);
 
-  final String text;
+  final List<String> items;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13),
-      child: KText(text, style: tsSub),
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final t in items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10, right: 12),
+                    child: Container(
+                      width: 4,
+                      height: 4,
+                      decoration: const BoxDecoration(
+                        color: inkSoft,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: KText(t, style: tsBody.copyWith(fontSize: 15.5)),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

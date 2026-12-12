@@ -58,12 +58,16 @@ void main() {
   /// 글 전체가 [s]인 것.
   Finder text(String s) => find.byWidgetPredicate((w) => plain(w) == s);
 
+  /// 리허설 구간 안에서만 찾습니다. 계정 이름과 문장 일부가 리포트 구간에도 나오기 때문입니다.
+  Finder inRehearsal(Finder f) =>
+      find.descendant(of: find.byType(RehearsalSection), matching: f);
+
   /// 글에 [s]가 들어 있는 것. 여러 조각으로 이뤄진 글도 찾습니다.
   Finder rich(String s) => find.byWidgetPredicate((w) => plain(w).contains(s));
 
   testWidgets('첫 화면은 질문 하나와 리허설로 가는 버튼을 보여 준다', (tester) async {
     await pumpApp(tester, size: const Size(1440, 900));
-    expect(text('계정 하나가 탈취되면\n어디까지 열릴까요'), findsOneWidget);
+    expect(text('지금 내 계정이 해킹되면\n개인정보 몇 건이 유출될까요?'), findsOneWidget);
     expect(rich('계정 12개, 자료 40개, 권한 69건은 모두 가상 데이터입니다.'), findsOneWidget);
 
     await tester.tap(text('직접 해 보기'));
@@ -74,7 +78,7 @@ void main() {
 
   testWidgets('처음에는 노출이 가장 큰 계정을 보여 준다', (tester) async {
     await pumpApp(tester);
-    expect(text('최민서'), findsOneWidget);
+    expect(inRehearsal(text('최민서')), findsOneWidget);
     expect(text('계정이 탈취되면'), findsOneWidget);
     expect(text('개인정보 레코드 4,997건이 열립니다'), findsOneWidget);
     expect(text('정리 후보 3건 모두 회수'), findsOneWidget);
@@ -85,12 +89,12 @@ void main() {
     await pumpApp(tester);
 
     // 제목 문장 안의 계정 이름을 누르면 계정을 고르는 창이 열린다.
-    await tester.tap(text('최민서'));
+    await tester.tap(inRehearsal(text('최민서')));
     await tester.pumpAndSettle();
     expect(text('계정 바꾸기'), findsOneWidget);
     await tester.tap(rich('스튜디오 온').last);
     await tester.pumpAndSettle();
-    expect(text('스튜디오 온'), findsOneWidget);
+    expect(inRehearsal(text('스튜디오 온')), findsOneWidget);
     expect(text('개인정보 레코드 2,090건이 열립니다'), findsOneWidget);
     expect(rich('조직 외부 계정'), findsOneWidget);
 
@@ -208,15 +212,12 @@ void main() {
     );
     expect(text('스튜디오 온 님에게\n이런 메일이 온다면'), findsOneWidget);
     expect(rich('접근 권한이 오늘 만료됩니다'), findsOneWidget);
-    expect(rich('훈련 메일 체험: 체험하지 않았습니다.'), findsOneWidget);
 
     await tester.tap(text('계정 다시 확인하기'));
     await tester.pumpAndSettle();
     expect(text('훈련 메일이었습니다'), findsOneWidget);
     expect(text('같은 메일로 스튜디오 온 계정이 실제로 탈취된다면'), findsOneWidget);
     expect(rich('개인정보 레코드 2,090건이 든 자료 4개가 열립니다.'), findsOneWidget);
-    // 고른 행동은 리포트에도 적힌다.
-    expect(rich('훈련 메일 체험: 링크를 눌렀습니다.'), findsOneWidget);
 
     await tester.tap(text('메일 다시 보기'));
     await tester.pumpAndSettle();
@@ -224,7 +225,8 @@ void main() {
     await tester.tap(text('의심 메일로 신고'));
     await tester.pumpAndSettle();
     expect(text('신고했습니다. 훈련 메일이 맞습니다'), findsOneWidget);
-    expect(rich('훈련 메일 체험: 의심 메일로 신고했습니다.'), findsOneWidget);
+    // 리포트에는 훈련 메일에서 고른 행동을 적지 않는다.
+    expect(rich('훈련 메일 체험'), findsNothing);
   });
 
   testWidgets('조직 전체 구간에서 모두 회수하면 평균이 줄어든다', (tester) async {
@@ -278,8 +280,8 @@ void main() {
       find.descendant(of: find.byType(OrgSection), matching: rich('송태민')).first,
     );
     await tester.pumpAndSettle();
-    expect(text('송태민'), findsOneWidget);
-    expect(text('송태민 계정 리허설 리포트'), findsOneWidget);
+    expect(inRehearsal(text('송태민')), findsOneWidget);
+    expect(text('송태민 계정 점검 결과'), findsOneWidget);
   });
 
   testWidgets('계산 기준에서 자료 40개의 분류를 열어 볼 수 있다', (tester) async {
@@ -342,7 +344,7 @@ void main() {
   testWidgets('번지는 길이 없는 계정에는 번지는 범위 문장이 없다', (tester) async {
     await pumpApp(tester, options: const LaunchOptions(accountId: 'a11'));
     expect(
-      find.byWidgetPredicate((w) => plain(w).contains('넘어가면')),
+      inRehearsal(find.byWidgetPredicate((w) => plain(w).contains('넘어가면'))),
       findsNothing,
     );
     expect(
@@ -351,7 +353,7 @@ void main() {
     );
   });
 
-  testWidgets('리포트는 선택한 계정의 전후를 보여 준다', (tester) async {
+  testWidgets('리포트는 선택한 계정으로 열리는 자료와 할 일을 보여 준다', (tester) async {
     await pumpApp(
       tester,
       options: const LaunchOptions(
@@ -361,10 +363,14 @@ void main() {
         training: TrainingChoice.reported,
       ),
     );
-    expect(text('송태민 계정 리허설 리포트'), findsOneWidget);
-    expect(text('회수했다고 가정한 권한 6건'), findsOneWidget);
-    expect(text('3,610 → 1,231건'), findsOneWidget);
-    expect(rich('훈련 메일 체험: 의심 메일로 신고했습니다.'), findsOneWidget);
+    expect(text('송태민 계정 점검 결과'), findsOneWidget);
+    expect(rich('개인정보 2,429건을 볼 수 있습니다.'), findsOneWidget);
+    expect(rich('26건으로 줄어듭니다.'), findsOneWidget);
+    expect(text('PDF로 저장'), findsOneWidget);
+    expect(text('글자로 복사'), findsOneWidget);
+    expect(text('계정 자체를 지키세요'), findsOneWidget);
+    // 훈련 메일에서 고른 행동은 리포트에 적지 않는다.
+    expect(rich('훈련 메일 체험'), findsNothing);
   });
 
   testWidgets('위쪽 메뉴를 누르면 그 구간이 화면 맨 위로 온다', (tester) async {

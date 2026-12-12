@@ -314,6 +314,7 @@ class _AppShellState extends State<AppShell> {
                           revoked: _revoked,
                           training: _training,
                           onRevokeAll: _revokeAll,
+                          scan: widget.report,
                         ),
                         PageFooter(data: data),
                       ],

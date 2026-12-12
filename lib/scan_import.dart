@@ -690,6 +690,15 @@ class _AccountDraft {
   );
 }
 
+/// 낱말 끝의 받침에 맞춰 '로' 또는 '으로'를 붙입니다. 받침이 없거나 ㄹ 이면 '로'입니다.
+String _withRo(String word) {
+  if (word.isEmpty) return word;
+  final last = word.codeUnitAt(word.length - 1);
+  if (last < 0xAC00 || last > 0xD7A3) return '$word(으)로';
+  final tail = (last - 0xAC00) % 28;
+  return tail == 0 || tail == 8 ? '$word로' : '$word으로';
+}
+
 String _rationale(_Found found, Map<String, dynamic> f) {
   final parts = <String>[];
   if (found.byName.isNotEmpty) {
@@ -700,13 +709,13 @@ String _rationale(_Found found, Map<String, dynamic> f) {
     final (kinds, why) = e.value;
     final labels = (kinds.toList()..sort()).map(piiLabel).join(', ');
     parts.add(
-      "'${e.key}' 열은 낱말 규칙에는 없지만 LLM 이 $labels(으)로 읽었습니다"
+      "'${e.key}' 열은 AI 가 ${_withRo(labels)} 읽었습니다"
       '${why.isEmpty ? '.' : ' ($why).'}',
     );
   }
   for (final e in found.clearedByLlm.entries) {
     parts.add(
-      "'${e.key}' 열은 낱말 규칙에 걸리지만 LLM 이 개인정보가 아니라고 읽었습니다"
+      "'${e.key}' 열은 AI 가 개인정보가 아니라고 읽었습니다"
       '${e.value.isEmpty ? '.' : ' (${e.value}).'}',
     );
   }

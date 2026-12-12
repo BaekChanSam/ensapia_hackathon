@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../exposure.dart';
 import '../labels.dart';
 import '../models.dart';
+import '../report.dart' show groupLabel;
 import '../platform/open_url.dart';
 import 'common.dart';
 import 'theme.dart';
@@ -265,7 +266,7 @@ class ResourceSheet extends StatelessWidget {
                   children: [
                     TextSpan(
                       text:
-                          '${g.isGroup ? '${data.group(g.grantee).name} 그룹' : '개인 권한'}, '
+                          '${g.isGroup ? groupLabel(data, g.grantee) : '개인 권한'}, '
                           '${g.level == 'edit' ? '편집' : '보기'}, ${g.reason}',
                       style: TextStyle(
                         color: openIds.contains(g.id) ? ink : inkFaint,

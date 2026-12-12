@@ -68,11 +68,16 @@ const tsCaption = TextStyle(
   color: inkSoft,
 );
 
-/// 첫 화면의 큰 제목. 창이 좁으면 한 단계 줄입니다.
+/// 첫 화면의 큰 제목. 둘째 줄이 한 줄에 들어가도록 창 폭에 맞춰 크기를 정합니다.
 TextStyle displayStyle(BuildContext context) {
   final w = MediaQuery.sizeOf(context).width;
   if (w < 1200) return tsLargeTitle;
-  return tsLargeTitle.copyWith(fontSize: 68, letterSpacing: -2.2, height: 1.18);
+  final size = (w * 0.045).clamp(54.0, 68.0);
+  return tsLargeTitle.copyWith(
+    fontSize: size,
+    letterSpacing: -size * 0.032,
+    height: 1.18,
+  );
 }
 
 /// 구간마다 쓰는 제목. 첫 화면의 큰 제목보다 한 단계 작습니다.

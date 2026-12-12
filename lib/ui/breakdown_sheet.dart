@@ -139,8 +139,11 @@ class _BreakdownSheetState extends State<BreakdownSheet> {
               ),
             ),
           const SizedBox(height: 12),
-          const KText(
-            '같은 값을 별도 스크립트(tool/build_data.py)로 계산해 테스트에서 대조합니다.',
+          // 별도 스크립트로 대조한 것은 예시 조직의 숫자뿐입니다. 올린 스캔 파일의 숫자까지 대조했다고 쓰지 않습니다.
+          KText(
+            data.org.isSample
+                ? '같은 값을 별도 스크립트(tool/build_data.py)로 계산해 테스트에서 대조합니다.'
+                : '같은 계산 코드를 예시 조직 데이터에서 별도 스크립트(tool/build_data.py)와 대조해 확인했습니다.',
             style: tsCaption,
           ),
         ],

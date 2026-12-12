@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../exposure.dart';
 import '../labels.dart';
 import '../models.dart';
+import '../report.dart' show groupLabel;
 import '../play.dart';
 import 'app_shell.dart' show barHeight;
 import 'common.dart';
@@ -549,9 +550,8 @@ class _PlaySectionState extends State<PlaySection> {
 }
 
 /// 권한을 가진 쪽의 이름: 그룹이면 그룹, 아니면 계정.
-String _holder(OrgData data, Grant g) => g.isGroup
-    ? '${data.group(g.grantee).name} 그룹'
-    : data.account(g.grantee).name;
+String _holder(OrgData data, Grant g) =>
+    g.isGroup ? groupLabel(data, g.grantee) : data.account(g.grantee).name;
 
 /// 고를 수 있는 사고 하나. 소품 그림과 제목, 한 줄 설명입니다.
 class _ScenarioChoice extends StatefulWidget {

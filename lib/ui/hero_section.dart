@@ -2,12 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../config.dart';
 import '../labels.dart';
 import '../models.dart';
 import '../scan_import.dart' show ImportReport;
 import 'app_shell.dart' show barHeight;
 import 'changes_sheet.dart';
 import 'common.dart';
+import 'drive_check_sheet.dart';
 import 'props.dart';
 import 'theme.dart';
 
@@ -52,7 +54,11 @@ class HeroSection extends StatelessWidget {
     this.onPickScan,
     this.onUseSample,
     this.onExampleScan,
+    this.scanUrl = scanWebAppUrl,
   });
+
+  /// 내 드라이브 점검 프로그램의 주소. 비어 있으면 결과 파일을 고르는 창만 엽니다.
+  final String scanUrl;
 
   final VoidCallback? onExampleScan;
 
@@ -104,22 +110,31 @@ class HeroSection extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: gutter),
                   child: ConstrainedBox(
+                    // 제목의 둘째 줄이 길어 글보다 넓게 잡습니다.
                     constraints: BoxConstraints(
-                      maxWidth: math.min(760, screen.width * 0.56),
+                      maxWidth: math.min(900, screen.width * 0.63),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         KText(
-                          '계정 하나가 탈취되면\n어디까지 열릴까요',
+                          '지금 내 계정이 해킹되면\n개인정보 몇 건이 유출될까요?',
                           textAlign: TextAlign.center,
                           style: displayStyle(context),
                         ),
                         SizedBox(height: 22),
-                        KText(
-                          _lead(),
-                          textAlign: TextAlign.center,
-                          style: tsBody.copyWith(color: inkSoft, fontSize: 18),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: math.min(760, screen.width * 0.56),
+                          ),
+                          child: KText(
+                            _lead(),
+                            textAlign: TextAlign.center,
+                            style: tsBody.copyWith(
+                              color: inkSoft,
+                              fontSize: 18,
+                            ),
+                          ),
                         ),
                         SizedBox(height: 34),
                         Wrap(
@@ -133,7 +148,7 @@ class HeroSection extends StatelessWidget {
                                 report == null
                                     ? '내 드라이브로 해 보기'
                                     : '다른 스캔 파일 올리기',
-                                onPressed: onPickScan!,
+                                onPressed: () => _pickOrCheck(context),
                               ),
                             if (onUseSample != null)
                               QuietButton(
@@ -174,6 +189,15 @@ class HeroSection extends StatelessWidget {
     );
   }
 
+  /// 처음에는 드라이브를 점검하는 창을 열고, 이미 스캔을 보고 있으면 다른 파일을 바로 고릅니다.
+  void _pickOrCheck(BuildContext context) {
+    if (report != null || scanUrl.isEmpty) return onPickScan!();
+    showSheet(
+      context,
+      (_) => DriveCheckSheet(url: scanUrl, onUpload: onPickScan!),
+    );
+  }
+
   String _lead() {
     final count =
         '계정 ${formatNumber(data.accounts.length)}개, 자료 ${formatNumber(data.resources.length)}개, 권한 ${formatNumber(data.grants.length)}건';
@@ -184,9 +208,7 @@ class HeroSection extends StatelessWidget {
     final gaps = [
       if (r.foundByValue > 0)
         '열 이름에 없는 개인정보를 값의 모양으로 찾은 자료 ${formatNumber(r.foundByValue)}개',
-      if (r.changedByLlm > 0)
-        '낱말 규칙과 다르게 LLM 이 열 이름을 읽은 자료 ${formatNumber(r.changedByLlm)}개, '
-            '그 때문에 민감 등급이 달라진 자료 ${formatNumber(r.regradedByLlm)}개',
+      if (r.classifier != null) '어떤 개인정보가 들었는지는 AI 가 열 이름을 읽어 판단했습니다',
       if (r.hiddenSharing > 0)
         '공유 현황을 볼 수 없던 자료 ${formatNumber(r.hiddenSharing)}개는 소유자만 셉니다',
       if (r.unknownRecords > 0)
