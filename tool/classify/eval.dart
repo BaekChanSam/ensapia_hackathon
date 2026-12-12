@@ -2,6 +2,7 @@
 ///
 ///   dart run tool/classify/eval.dart          저장해 둔 LLM 답(eval_llm.json)으로 표를 만듭니다
 ///   dart run tool/classify/eval.dart --run    LLM 에게 새로 묻고(열쇠 필요) 답과 로그를 저장한 뒤 표를 만듭니다
+///   dart run tool/classify/eval.dart --run --claude-code    열쇠 없이 Claude Code(claude -p)로 묻습니다
 ///
 /// 한 열의 정답은 종류의 묶음입니다. 묶음이 정답과 똑같아야 맞힌 것으로 셉니다.
 /// 결과는 tool/classify/RESULT.md 에도 씁니다.
@@ -83,7 +84,7 @@ String report(List<Item> items, Map<String, dynamic>? meta) {
     ..writeln('- 낱말 규칙: 앱의 `piiInColumn` (정해 둔 낱말이 열 이름에 들어 있는지)')
     ..writeln(
       hasLlm
-          ? '- LLM: `${meta!['model']}`, 프롬프트 ${meta['prompt']}, ${meta['at']} 실행. 파일 이름과 열 이름만 보냈습니다.'
+          ? '- LLM: `${meta!['model']}`, 프롬프트 ${meta['prompt']}, ${meta['at']} 실행, ${meta['via'] ?? viaApi} 로 호출. 파일 이름과 열 이름만 보냈습니다.'
           : '- LLM: 아직 실행하지 않았습니다. `dart run tool/classify/eval.dart --run` 으로 채웁니다.',
     )
     ..writeln()
@@ -141,11 +142,12 @@ String report(List<Item> items, Map<String, dynamic>? meta) {
 Future<void> main(List<String> args) async {
   final items = loadAnswers();
   if (args.contains('--run')) {
-    final send = sendFromEnvironment();
-    if (send == null) {
+    final picked = pickSend(args);
+    if (picked == null) {
       stderr.writeln(missingKeyMessage);
       exit(2);
     }
+    final (send, via) = picked;
     final tables = asTables(items);
     final now = DateTime.now();
     final log = <Map<String, dynamic>>[];
@@ -153,9 +155,10 @@ Future<void> main(List<String> args) async {
     File(_saved).writeAsStringSync(
       '${const JsonEncoder.withIndent(' ').convert({
         'model': classifierModel,
+        'via': via,
         'prompt': classifierPromptVersion,
         'at': now.toUtc().toIso8601String(),
-        'log': saveLog('eval', now, log),
+        'log': saveLog('eval', now, log, via: via),
         'tables': [
           for (final t in tables) {
               'file': t.file,
