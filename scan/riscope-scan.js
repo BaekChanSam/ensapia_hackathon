@@ -17,9 +17,12 @@
  * 드라이브와 시트는 읽기 전용 권한으로만 엽니다. 쓰는 곳은 이 스크립트가 만든 파일
  * (결과 파일, 이어 읽기용 진행 파일)뿐입니다 (drive.file 권한).
  *
- * 실행: script.google.com 에 이 파일과 appsscript.json 을 붙여 넣고 scan 을 실행합니다.
- * 한 번에 다 읽지 못하면(구글의 실행 시간 제한 6분) scan 을 다시 실행해 이어서 읽습니다.
- * 자세한 순서는 scan/README.md 에 있습니다.
+ * 실행하는 방법은 두 가지입니다. 자세한 순서는 scan/README.md 에 있습니다.
+ *   1) 웹 앱으로 배포해 주소를 엽니다. 구글의 허용 화면을 지나면 바로 점검하고 결과 파일을 내려 줍니다.
+ *      Riscope 의 "내 드라이브로 해 보기"가 이 주소를 엽니다.
+ *   2) script.google.com 의 코드 화면에서 scan 을 실행합니다.
+ * 한 번에 다 읽지 못하면(구글의 실행 시간 제한 6분) 이어서 읽습니다. 웹 앱은 알아서 이어 읽고,
+ * 코드 화면에서는 scan 을 다시 실행합니다.
  */
 
 var RISCOPE_LIMITS = {
@@ -76,6 +79,115 @@ function restart() {
   var progress = loadProgress(http);
   if (progress) trashFile(http, progress.id);
   console.log(progress ? '읽던 기록을 지웠습니다. scan 을 실행하면 처음부터 읽습니다.' : '읽던 기록이 없습니다.');
+}
+
+// ---------------------------------------------------------------------------
+// 웹 앱: 코드 화면을 열지 않고 주소 하나로 점검합니다
+// ---------------------------------------------------------------------------
+
+/**
+ * 웹 앱 주소를 열면 나오는 화면. 열자마자 점검을 시작하고, 끝나면 결과 파일을 내려 줍니다.
+ * "웹 앱에 액세스하는 사용자"로 실행하도록 배포하므로, 주소를 연 사람 자신의 드라이브를 읽습니다.
+ */
+function doGet() {
+  return HtmlService.createHtmlOutput(webPage())
+    .setTitle('Riscope 드라이브 점검')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/** 웹 화면이 부르는 함수. */
+function scanFromWeb() {
+  return webScan(appsScriptHttp_(), appsScriptClock_(), webLimits(RISCOPE_LIMITS));
+}
+
+/** 웹 화면에서는 진행 상황을 자주 보여 주려고 한 번에 쓰는 시간을 짧게 잡습니다. 덜 읽었으면 화면이 다시 부릅니다. */
+function webLimits(limits) {
+  var out = {};
+  for (var k in limits) out[k] = limits[k];
+  out.timeBudgetMs = Math.min(limits.timeBudgetMs, 40 * 1000);
+  return out;
+}
+
+/**
+ * 한 번 점검하고 화면에 보여 줄 것만 돌려줍니다.
+ * text 는 내 드라이브에 저장한 결과 파일과 같은 글입니다. 브라우저가 이것을 파일로 내려받습니다.
+ */
+function webScan(http, clock, limits) {
+  var out = scanOnce(http, clock, limits);
+  if (!out.done) return { done: false, progress: out.progress };
+  return { done: true, name: out.saved.name, link: out.saved.link,
+    summary: summaryText(out.result), text: asciiJson(out.result) };
+}
+
+/** 웹 앱 화면. 바깥 파일을 부르지 않도록 모양과 동작을 모두 이 글 안에 넣습니다. */
+function webPage() {
+  return [
+    '<!doctype html><html lang="ko"><head><meta charset="utf-8"><base target="_blank">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<style>',
+    '*{box-sizing:border-box}html,body{margin:0}',
+    'body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;',
+    'color:#000;background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}',
+    'main{max-width:660px;margin:0 auto;padding:64px 28px 56px}',
+    '.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px;letter-spacing:-.4px;margin-bottom:52px}',
+    'h1{font-size:40px;line-height:1.22;letter-spacing:-1.4px;margin:0 0 16px;font-weight:700}',
+    'p{font-size:17px;line-height:1.6;letter-spacing:-.2px;color:#6e6e73;margin:0 0 12px}',
+    'p.lead{color:#000;font-weight:600}',
+    'p a{color:#000}',
+    '.bar{height:4px;border-radius:2px;background:#e8e8ed;overflow:hidden;margin:30px 0 28px}',
+    '.bar i{display:block;height:100%;width:36%;border-radius:2px;background:#000;animation:run 1.3s ease-in-out infinite}',
+    '@keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}',
+    '@media (prefers-reduced-motion:reduce){.bar i{animation:none;width:100%;opacity:.35}}',
+    '.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 26px}',
+    '.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:#000;color:#fff;',
+    'font-family:inherit;font-size:16px;font-weight:600;line-height:1;text-decoration:none;border:0;cursor:pointer}',
+    '.btn:focus-visible,p a:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}',
+    'dl{margin:0;border-top:1px solid #e8e8ed}',
+    'dl div{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid #e8e8ed;font-size:15.5px;line-height:1.5}',
+    'dt{flex:0 0 128px;color:#6e6e73}dd{margin:0}',
+    '[hidden]{display:none!important}',
+    '</style></head><body><main>',
+    '<div class="brand"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 4 C58 4 65 10 65 19 C65 30 53 33 50 42 C48 50 53 57 62 56 C71 55 75 45 85 45 C92 45 96 50 96 55 C94 79 75 96 50 96 C25 96 4 76 4 50 C4 25 22 4 47 4 Z"/></svg>Riscope</div>',
+    '<section id="working">',
+    '<h1>드라이브를<br>점검하고 있습니다</h1>',
+    '<p id="progress" aria-live="polite">파일이 많으면 몇 분 걸릴 수 있습니다. 이 창을 닫지 말고 기다려 주세요.</p>',
+    '<div class="bar"><i></i></div>',
+    '<dl>',
+    '<div><dt>보는 것</dt><dd>파일 이름, 그 파일을 누가 볼 수 있는지, 표의 맨 윗줄 제목</dd></div>',
+    '<div><dt>가져가지 않는 것</dt><dd>표에 적힌 실제 내용. 명단 속 이름과 전화번호는 결과에 들어가지 않습니다</dd></div>',
+    '<div><dt>바꾸는 것</dt><dd>없습니다. 원래 있던 파일은 읽기만 하고, 결과 파일 하나만 내 드라이브에 새로 만듭니다</dd></div>',
+    '</dl>',
+    '</section>',
+    '<section id="done" hidden>',
+    '<h1>점검이 끝났습니다</h1>',
+    '<p class="lead" id="summary"></p>',
+    '<p>결과 파일을 받아 Riscope 화면의 "받은 결과 파일 올리기"에 올리면 결과를 볼 수 있습니다.</p>',
+    '<div class="actions"><button class="btn" id="get" type="button">결과 파일 받기</button></div>',
+    '<p>파일 이름은 <span id="name"></span> 입니다. 받아지지 않으면 <a id="drive" href="#">내 드라이브에 저장된 결과 파일</a>을 열어 내려받으세요. ',
+    '결과 파일은 내 드라이브와 내 컴퓨터에만 있고, 다른 곳으로 보내지 않습니다.</p>',
+    '</section>',
+    '<section id="failed" hidden>',
+    '<h1>점검하지 못했습니다</h1>',
+    '<p id="why"></p>',
+    '<div class="actions"><button class="btn" id="retry" type="button">다시 시도</button></div>',
+    '</section>',
+    '</main><script>',
+    'var result=null;',
+    'function el(id){return document.getElementById(id);}',
+    'function show(id){["working","done","failed"].forEach(function(s){el(s).hidden=s!==id;});}',
+    'function download(){if(!result)return;var a=document.createElement("a");',
+    'a.href=URL.createObjectURL(new Blob([result.text],{type:"application/json"}));a.download=result.name;',
+    'document.body.appendChild(a);a.click();a.remove();}',
+    'function fail(err){el("why").textContent=(err&&err.message)||String(err);show("failed");}',
+    'function step(out){if(!out.done){el("progress").textContent=out.progress+" 이어서 읽고 있습니다.";call();return;}',
+    'result=out;el("summary").textContent=out.summary;el("name").textContent=out.name;el("drive").href=out.link;',
+    'show("done");download();}',
+    'function call(){google.script.run.withSuccessHandler(step).withFailureHandler(fail).scanFromWeb();}',
+    'el("get").onclick=download;',
+    'el("retry").onclick=function(){show("working");call();};',
+    'call();',
+    '</script></body></html>',
+  ].join('\n');
 }
 
 function appsScriptClock_() {
@@ -140,7 +252,7 @@ function scanOnce(http, clock, limits) {
   var out = runScan(http, clock, limits, progress && progress.state);
   if (!out.done) {
     saveJson(http, PROGRESS_NAME, out.state, progress && progress.id);
-    return { done: false, result: null, saved: null,
+    return { done: false, result: null, saved: null, progress: progressText(out.state),
       message: progressText(out.state) + ' scan 을 다시 실행하면 이어서 읽습니다.' };
   }
   var previous = loadPrevious(http);
@@ -958,5 +1070,6 @@ if (typeof module !== 'undefined') {
     parseCsv: parseCsv, valueKind: valueKind, detectPatterns: detectPatterns, cleanPermissions: cleanPermissions,
     markInherited: markInherited, diffScans: diffScans, fetchAll: fetchAll, saveJson: saveJson, loadProgress: loadProgress,
     asciiJson: asciiJson, summaryText: summaryText, progressText: progressText,
+    webScan: webScan, webLimits: webLimits, webPage: webPage,
     RISCOPE_LIMITS: RISCOPE_LIMITS, PROGRESS_NAME: PROGRESS_NAME };
 }
